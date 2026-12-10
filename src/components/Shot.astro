@@ -1,0 +1,43 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+/**
+ * A screenshot standing in the room as an object: a soft shadow beneath it, and a gentle entrance when the page's
+ * script is running. Album covers and artist photos in it are the app's, shown as the app shows them.
+ */
+interface Props {
+  src: ImageMetadata;
+  /** What the screenshot shows, for anyone who can't see it. */
+  alt: string;
+  /** The CSS `sizes`: how wide it's drawn at each viewport width. */
+  sizes: string;
+  /** The widths to make, in pixels. */
+  widths: number[];
+  /** A Mac window, whose rounded corners are cut out of the capture: its shadow follows its shape. */
+  window?: boolean;
+  /** Above the fold: loaded at once. */
+  eager?: boolean;
+  /** Its place in a group's entrance. */
+  order?: number;
+  caption?: string;
+  class?: string;
+}
+
+const { src, alt, sizes, widths, window = false, eager = false, order = 0, caption, class: className } = Astro.props;
+---
+
+<figure class:list={["shot", { "shot-window": window }, className]} style={`--i: ${order}`}>
+  <Picture
+    src={src}
+    alt={alt}
+    sizes={sizes}
+    widths={widths.filter((width) => width <= src.width)}
+    formats={["avif", "webp"]}
+    fallbackFormat="webp"
+    loading={eager ? "eager" : "lazy"}
+    decoding={eager ? "sync" : "async"}
+    fetchpriority={eager ? "high" : "auto"}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,682 @@
+/*
+ * Loom's design language on the web (the app's docs/DESIGN.md): a room, lit softly in the two accents, with text and
+ * lines in one ink at a few strengths, and screenshots standing in it as objects. Square corners everywhere; no
+ * coloured section backgrounds; the accent almost never.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* The light room (Room.light in the app). */
+  --ground: #f3eee6;
+  --ink-rgb: 43 36 32;
+  /* Ink strengths (the app's Ink). Supporting text is a little stronger than the app's 0.56, for contrast on the web;
+     the app's own 0.56 is kept for large text at rest, such as the navigation's other pages. */
+  --ink: rgb(var(--ink-rgb) / 0.88);
+  --ink-2: rgb(var(--ink-rgb) / 0.7);
+  --ink-large: rgb(var(--ink-rgb) / 0.56);
+  --ink-3: rgb(var(--ink-rgb) / 0.34);
+  --line: rgb(var(--ink-rgb) / 0.14);
+  --fill-hover: rgb(var(--ink-rgb) / 0.06);
+
+  --accent: #ec008c;
+  --accent-2: #f7941d;
+
+  /* Objects' shadows: soft, as if lit from above. */
+  --shadow-near: rgb(43 36 32 / 0.1);
+  --shadow-far: rgb(43 36 32 / 0.16);
+
+  /* Spacing (the app's scale, in rem). */
+  --s: 0.5rem;
+  --m: 0.75rem;
+  --l: 1rem;
+  --xl: 1.5rem;
+  --xxl: 2rem;
+  --xxxl: 3rem;
+  --huge: 4rem;
+
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --measure: 36rem;
+  --page: 82rem;
+
+  /* Motion (the app's Motion): hover fades in quickly and lingers going out; entrances spring gently. */
+  --hover-in: 60ms;
+  --hover-out: 160ms;
+  --standard: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ambient: 48s;
+
+  --font: "Selawik", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* The dark room: the lights off, not a robotic black. */
+    --ground: #1a161c;
+    --ink-rgb: 245 240 234;
+    --ink-2: rgb(var(--ink-rgb) / 0.64);
+    --ink-large: rgb(var(--ink-rgb) / 0.52);
+    --ink-3: rgb(var(--ink-rgb) / 0.3);
+    --line: rgb(var(--ink-rgb) / 0.13);
+    --fill-hover: rgb(var(--ink-rgb) / 0.07);
+    --shadow-near: rgb(0 0 0 / 0.3);
+    --shadow-far: rgb(0 0 0 / 0.45);
+  }
+}
+
+/* ——— Base ——— */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ground);
+  scroll-padding-top: var(--xl);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: transparent;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+@media (min-width: 64rem) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: rgb(236 0 140 / 0.2);
+  color: inherit;
+}
+
+/* Links: the ink at rest, a hairline beneath, rising to full ink on hover (nothing snaps). */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-3);
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--hover-out) ease,
+    text-decoration-color var(--hover-out) ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+  transition-duration: var(--hover-in);
+}
+
+/* Focus: the accent marks temporary activity, as a focused field does in the app. Square, as everything is. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--s);
+  z-index: 10;
+  padding: var(--s) var(--m);
+  background: var(--ground);
+  color: var(--ink);
+  transform: translateY(-200%);
+  transition: transform var(--standard) var(--ease-out);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* ——— The room ——— */
+
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ground);
+}
+
+/* A light: a soft circle that falls off quickly, then lingers (LightSource.falloff), centred on its anchor. */
+.light {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--r) * 200vmin);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  will-change: transform, opacity;
+}
+
+.light > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(var(--c) / var(--i)) 0%,
+    rgb(var(--c) / calc(var(--i) * 0.55)) 30%,
+    rgb(var(--c) / calc(var(--i) * 0.18)) 65%,
+    rgb(var(--c) / 0) 100%
+  );
+}
+
+.light-1 {
+  --c: 236 0 140;
+  --x: 0.88;
+  --y: 0.02;
+  --r: 0.95;
+  --i: 0.2;
+  --p: 1;
+  --phase: 0;
+}
+
+.light-2 {
+  --c: 247 148 29;
+  --x: 0.08;
+  --y: 1.02;
+  --r: 0.85;
+  --i: 0.22;
+  --p: 1.3;
+  --phase: 0.35;
+}
+
+.light-3 {
+  --c: 236 0 140;
+  --x: 0.42;
+  --y: 0.62;
+  --r: 0.45;
+  --i: 0.06;
+  --p: 0.8;
+  --phase: 0.7;
+  --dx: 8vw;
+  --dy: 5vh;
+}
+
+@media (prefers-color-scheme: dark) {
+  .light-1 {
+    --c: 255 255 255;
+    --x: 0.15;
+    --y: -0.05;
+    --r: 0.9;
+    --i: 0.09;
+    --phase: 0.2;
+  }
+
+  .light-2 {
+    --c: 236 0 140;
+    --x: 0.92;
+    --y: 0.95;
+    --r: 0.8;
+    --i: 0.16;
+    --p: 1.2;
+    --phase: 0.55;
+  }
+
+  .light-3 {
+    --c: 247 148 29;
+    --x: 0.55;
+    --y: 1.1;
+    --r: 0.5;
+    --i: 0.07;
+    --p: 0.9;
+    --phase: 0.8;
+    --dx: 4vw;
+    --dy: 3vh;
+  }
+
+  /* A faint glossy reflection across the top left of the dark room. */
+  .room::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0) 55%);
+  }
+}
+
+/* The lights drift in slow loops about their anchors and pulse gently; still under Reduce Motion. Across and down run
+   at different rates, so together they trace a loop rather than a line. */
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    animation: light-across calc(var(--ambient) * var(--p)) ease-in-out
+      calc(var(--ambient) * var(--p) * var(--phase) * -1) infinite alternate;
+  }
+
+  .light > span {
+    animation:
+      light-down calc(var(--ambient) * var(--p) * 1.5) ease-in-out calc(var(--ambient) * var(--p) * var(--phase) * -1.5)
+      infinite alternate,
+      light-pulse calc(var(--ambient) * var(--p) * 0.55) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes light-across {
+  from {
+    transform: translateX(calc(var(--dx, 4vw) * -1));
+  }
+
+  to {
+    transform: translateX(var(--dx, 4vw));
+  }
+}
+
+@keyframes light-down {
+  from {
+    transform: translateY(calc(var(--dy, 3vh) * -1));
+  }
+
+  to {
+    transform: translateY(var(--dy, 3vh));
+  }
+}
+
+@keyframes light-pulse {
+  from {
+    opacity: 0.86;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ——— Type ——— */
+
+.display {
+  font-weight: 300;
+  font-size: clamp(2.6rem, 1.4rem + 5.2vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.pivot {
+  font-weight: 300;
+  font-size: clamp(2.15rem, 1.45rem + 2.9vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+
+.title {
+  font-weight: 300;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+.heading {
+  font-weight: 350;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.lede {
+  font-weight: 350;
+  font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.secondary {
+  color: var(--ink-2);
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+/* The Plus mark: the word in the accents' gradient, as the app draws it. */
+.plus-mark {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for the gradient past the last letter's edge. */
+  padding-right: 0.04em;
+}
+
+/* ——— Frame: the top of every page ——— */
+
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.frame {
+  position: relative;
+  padding-top: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* The app's gradient bar: a small strip of the accents at the window's left edge. */
+.frame-bar {
+  position: absolute;
+  left: 0;
+  top: calc(clamp(1.25rem, 3vw, 2.25rem) + 0.55rem);
+  width: 0.45rem;
+  height: 1.6rem;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+
+.frame nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.32em;
+  row-gap: 0;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  text-transform: lowercase;
+}
+
+.frame nav a {
+  display: inline-block;
+  color: var(--ink-large);
+  text-decoration: none;
+  transition: color var(--hover-out) ease;
+}
+
+.frame nav a:hover {
+  color: var(--ink);
+  transition-duration: var(--hover-in);
+}
+
+.frame nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.frame-mark {
+  width: 1.35rem;
+  height: auto;
+  margin-right: 0.15em;
+  align-self: center;
+  translate: 0 0.04em;
+}
+
+/* ——— Footer ——— */
+
+.footer {
+  margin-top: clamp(4rem, 10vw, 8rem);
+  padding-block: var(--xxl) var(--xxxl);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.footer .rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0 0 var(--xxl);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--xl) var(--xxl);
+}
+
+@media (min-width: 48rem) {
+  .footer-grid {
+    grid-template-columns: minmax(10rem, 1fr) 2.2fr;
+  }
+}
+
+.footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.6em;
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-transform: lowercase;
+}
+
+.footer nav a {
+  color: var(--ink-large);
+  text-decoration: none;
+}
+
+.footer nav a:hover,
+.footer nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.footer-notes > * + * {
+  margin-top: var(--m);
+}
+
+/* ——— Objects: screenshots standing in the room ——— */
+
+.shot {
+  position: relative;
+  transition:
+    opacity 0.9s ease,
+    transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+/* Rectangular captures cast a box's shadow; the Mac's window, with its rounded corners cut out, casts its own shape. */
+.shot:not(.shot-window) img {
+  box-shadow:
+    0 1px 2px var(--shadow-near),
+    0 18px 50px -12px var(--shadow-far);
+}
+
+.shot-window img {
+  filter: drop-shadow(0 1px 1.5px var(--shadow-near)) drop-shadow(0 16px 30px var(--shadow-far));
+}
+
+.shot figcaption {
+  margin-top: var(--m);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* Entrances: only when the script that reveals them is running and motion is welcome (the page is whole without). */
+.reveal .shot:not(.in) {
+  opacity: 0;
+  transform: translateY(1.75rem) scale(0.97);
+}
+
+@media print {
+  .reveal .shot:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .room {
+    display: none;
+  }
+}
+
+/* ——— Hairline lists ——— */
+
+.lines > li {
+  border-top: 1px solid var(--line);
+  padding-block: var(--l);
+}
+
+.lines > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ——— Inline icons (the guide's) ——— */
+
+.icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  margin-inline: 0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ——— Plain pages (support, privacy, story) ——— */
+
+.page-head {
+  padding-top: clamp(3rem, 9vw, 7rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.page-head .label {
+  margin-bottom: var(--l);
+}
+
+.page-head .lede {
+  margin-top: var(--xl);
+  max-width: 38rem;
+  color: var(--ink-2);
+}
+
+.doc {
+  max-width: 40rem;
+}
+
+.doc h2 {
+  font-weight: 300;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  margin-bottom: var(--l);
+}
+
+.doc h3 {
+  font-weight: 350;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin-top: var(--xl);
+  margin-bottom: var(--s);
+}
+
+.doc p + p,
+.doc p + ul,
+.doc ul + p {
+  margin-top: 0.9em;
+}
+
+.doc ul.bullets > li {
+  position: relative;
+  padding-left: 1.1em;
+}
+
+.doc ul.bullets > li + li {
+  margin-top: 0.5em;
+}
+
+.doc ul.bullets > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 0.45em;
+  border-top: 1px solid var(--ink-3);
+}
+
+.address {
+  font-weight: 350;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem);
+  letter-spacing: -0.01em;
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
+}

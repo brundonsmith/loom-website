@@ -1,0 +1,113 @@
+---
+import { target } from "../../site.config";
+import lightFont from "../assets/fonts/selawik-light.woff2?url";
+import regularFont from "../assets/fonts/selawik-regular.woff2?url";
+import semiboldFont from "../assets/fonts/selawik-semibold.woff2?url";
+import semilightFont from "../assets/fonts/selawik-semilight.woff2?url";
+import Footer from "../components/Footer.astro";
+import Frame from "../components/Frame.astro";
+import { canonical, deployed, href, type PagePath } from "../lib/paths";
+import "../styles/global.css";
+
+interface Props {
+  /** The page's own title; the home page's is the whole title. */
+  title: string;
+  description: string;
+  /** The page's path, or null for one that has no address of its own (the not-found page). */
+  path: PagePath | null;
+  /** JSON-LD for the page, if any. */
+  structuredData?: Record<string, unknown>;
+}
+
+const { title, description, path, structuredData } = Astro.props;
+const fullTitle = path === "/" ? title : `${title} · Loom Music`;
+const socialImage = deployed("/og.png", Astro.site);
+
+// @font-face rules here rather than in the stylesheet, so their URLs are the built ones (hashed, under the base) and
+// match the preloads exactly.
+const faces = [
+  { url: lightFont, weight: 300 },
+  { url: semilightFont, weight: 350 },
+  { url: regularFont, weight: 400 },
+  { url: semiboldFont, weight: 600 },
+];
+const fontFaces = faces
+  .map(
+    ({ url, weight }) =>
+      `@font-face{font-family:"Selawik";src:url("${url}") format("woff2");font-weight:${weight};font-style:normal;font-display:swap}`,
+  )
+  .join("");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {path !== null && <link rel="canonical" href={canonical(path)} />}
+    {target === "preview" && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#F3EEE6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A161C" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="preload" href={lightFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={regularFont} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFaces} />
+
+    <link rel="icon" href={href("/favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={href("/favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Loom Music" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {path !== null && <meta property="og:url" content={canonical(path)} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Loom’s mark, seven squares stepping from orange to pink, beside the word loom." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+
+    <script is:inline>
+      // Objects make a gentle entrance as they come into view, when motion is welcome. Without this script, or with
+      // Reduce Motion, everything is simply there.
+      if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        document.documentElement.classList.add("reveal");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="room" aria-hidden="true">
+      <div class="light light-1"><span></span></div>
+      <div class="light light-2"><span></span></div>
+      <div class="light light-3"><span></span></div>
+    </div>
+    <Frame path={path} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer path={path} />
+    <script is:inline>
+      if (document.documentElement.classList.contains("reveal")) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                seen.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -6% 0px" },
+        );
+        for (const shot of document.querySelectorAll(".shot")) seen.observe(shot);
+      }
+    </script>
+  </body>
+</html>

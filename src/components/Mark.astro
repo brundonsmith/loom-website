@@ -1,0 +1,13 @@
+---
+import { markViewBox, squares } from "../data/mark";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox={markViewBox} aria-hidden="true" focusable="false">
+  {squares.map((square) => <polygon points={square.points} fill={square.fill} />)}
+</svg>

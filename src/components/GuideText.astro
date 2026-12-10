@@ -1,0 +1,23 @@
+---
+import { contact } from "../data/loom";
+import type { Inline } from "../lib/guide";
+import GuideIcon from "./GuideIcon.astro";
+
+interface Props {
+  content: readonly Inline[];
+}
+
+const { content } = Astro.props;
+---
+
+{
+  content.map((inline) =>
+    inline.kind === "text" ? (
+      inline.text
+    ) : inline.kind === "icon" ? (
+      <GuideIcon icon={inline.icon} />
+    ) : (
+      <a href={`mailto:${contact}`}>{contact}</a>
+    ),
+  )
+}

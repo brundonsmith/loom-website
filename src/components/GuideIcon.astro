@@ -1,0 +1,53 @@
+---
+import type { GuideIcon } from "../lib/guide";
+
+/**
+ * The app's line icons that the guide names (its Icons.swift, on a 24-point grid): the empty heart (like), the broken
+ * heart (dislike) and "skip disliked", a small broken heart in a struck-through circle. Drawn in the text's colour.
+ */
+interface Props {
+  icon: GuideIcon;
+}
+
+const { icon } = Astro.props;
+
+const heart =
+  "M12 20C12 20 3 14.5 3 8.75C3 6 5 4 7.5 4C9.5 4 11 5.25 12 7C13 5.25 14.5 4 16.5 4C19 4 21 6 21 8.75C21 14.5 12 20 12 20Z";
+const crack = "L11 16.5L13 13.5L10.5 11L12 7Z";
+const brokenLeft = `M12 7C11 5.25 9.5 4 7.5 4C5 4 3 6 3 8.75C3 14.5 12 20 12 20${crack}`;
+const brokenRight = `M12 7C13 5.25 14.5 4 16.5 4C19 4 21 6 21 8.75C21 14.5 12 20 12 20${crack}`;
+const reach = 9 * Math.SQRT1_2;
+const slash = { x1: 12 - reach, y1: 12 - reach, x2: 12 + reach, y2: 12 + reach };
+const maskId = "skip-disliked-gap";
+const titles = { like: "Like", dislike: "Dislike", skipDisliked: "Skip disliked" } as const;
+---
+
+<svg class="icon" viewBox="0 0 24 24" role="img" aria-label={titles[icon]}>
+  {icon === "like" && <path d={heart} />}
+  {
+    icon === "dislike" && (
+      <g>
+        <path d={brokenLeft} transform="translate(-0.9 0.3)" />
+        <path d={brokenRight} transform="translate(0.9 -0.3)" />
+      </g>
+    )
+  }
+  {
+    icon === "skipDisliked" && (
+      <g>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <rect width="24" height="24" fill="white" />
+          <line {...slash} stroke="black" stroke-width="4.5" />
+        </mask>
+        <g mask={`url(#${maskId})`}>
+          <g transform="translate(5.76 5.76) scale(0.52)">
+            <path d={brokenLeft} transform="translate(-0.9 0.3)" vector-effect="non-scaling-stroke" />
+            <path d={brokenRight} transform="translate(0.9 -0.3)" vector-effect="non-scaling-stroke" />
+          </g>
+        </g>
+        <circle cx="12" cy="12" r="9" />
+        <line {...slash} />
+      </g>
+    )
+  }
+</svg>

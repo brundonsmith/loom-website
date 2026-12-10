@@ -1,0 +1,58 @@
+---
+import { onAppStore } from "../../site.config";
+import { story } from "../data/story";
+import { href, type PagePath } from "../lib/paths";
+
+interface Props {
+  path: PagePath | null;
+}
+
+const { path } = Astro.props;
+
+const links: { path: PagePath; label: string }[] = [
+  { path: "/guide", label: "guide" },
+  { path: "/support", label: "support" },
+  { path: "/privacy", label: "privacy" },
+  ...(story === undefined ? [] : [{ path: "/story" as const, label: "story" }]),
+];
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <hr class="rule" />
+    <div class="footer-grid">
+      <nav aria-label="More">
+        <ul>
+          {
+            links.map((link) => (
+              <li>
+                <a href={href(link.path)} aria-current={link.path === path ? "page" : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="footer-notes">
+        <p>
+          © 2026 Brandon Michael Smith<br />
+          <a href="mailto:contact@loommusic.app">contact@loommusic.app</a>
+        </p>
+        <p>
+          Set in Selawik, by Microsoft, used under the <a href={href("/fonts/OFL.txt")}>SIL Open Font License</a>.
+        </p>
+        <p>
+          Apple, Apple Music, Apple TV, Apple Watch, CarPlay, iPad, iPhone and Mac are trademarks of Apple Inc.,
+          registered in the U.S. and other countries.
+        </p>
+        {
+          onAppStore && (
+            <p>The Apple logo is a trademark of Apple Inc. App Store is a service mark of Apple Inc.</p>
+          )
+        }
+        <p>Loom is an independent app and is not affiliated with or endorsed by Apple Inc.</p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,59 @@
+---
+import { appStoreUrl, onAppStore } from "../../site.config";
+import badge from "../assets/app-store-badge.svg";
+
+/**
+ * How to get Loom: "Coming soon to the App Store" until `onAppStore` (site.config.ts) is true, then Apple's own
+ * "Download on the App Store" badge, unaltered (black, US English), at Apple's minimum height of 40 px with a quarter of
+ * its height clear around it, linking to the app's page.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{
+  onAppStore ? (
+    <p class:list={["get-it", className]}>
+      <a class="badge" href={appStoreUrl}>
+        <img src={badge.src} width="120" height="40" alt="Download on the App Store" />
+      </a>
+    </p>
+  ) : (
+    <p class:list={["get-it", "soon", className]}>Coming soon to the App Store</p>
+  )
+}
+
+<style>
+  .soon {
+    font-weight: 350;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .soon::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    margin-right: 0.6rem;
+    vertical-align: 0.32em;
+    border-top: 1px solid var(--ink-3);
+  }
+
+  .badge {
+    display: inline-block;
+    /* Apple's clear space: a quarter of the badge's height on every side. */
+    padding: 10px;
+    /* Lined up with the text above it; nothing sits to its left. */
+    margin-left: -10px;
+    text-decoration: none;
+  }
+
+  .badge img {
+    width: auto;
+    height: 40px;
+  }
+</style>

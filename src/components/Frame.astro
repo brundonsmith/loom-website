@@ -1,0 +1,45 @@
+---
+import { href, type PagePath } from "../lib/paths";
+import Mark from "./Mark.astro";
+
+interface Props {
+  path: PagePath | null;
+}
+
+const { path } = Astro.props;
+
+// The app's pivot links: big, lowercase, the current one in full ink and the rest at rest.
+const links: { path: PagePath; label: string }[] = [
+  { path: "/", label: "loom" },
+  { path: "/guide", label: "guide" },
+  { path: "/support", label: "support" },
+  { path: "/privacy", label: "privacy" },
+];
+---
+
+<header class="frame">
+  <div class="frame-bar" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul>
+        <li class="frame-mark-item" aria-hidden="true"><Mark class="frame-mark" /></li>
+        {
+          links.map((link) => (
+            <li>
+              <a href={href(link.path)} aria-current={link.path === path ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .frame-mark-item {
+    display: flex;
+    align-self: center;
+  }
+</style>
