@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Page screenshots for review (see README)
+.preview/
+
+# Editors and the OS
+.DS_Store
+.vscode/
+.idea/
+
+# Never commit secrets
+.env
+.env.*

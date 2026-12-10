@@ -1,0 +1,26 @@
+{
+  "name": "loom-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && biome check . && bun test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "bun test",
+    "sync-guide": "bun scripts/sync-guide.ts",
+    "check-links": "bun scripts/check-links.ts"
+  },
+  "dependencies": {
+    "astro": "^7.5.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
+    "typescript": "^6"
+  }
+}
