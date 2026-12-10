@@ -12,7 +12,7 @@
  */
 export type SiteTarget = "preview" | "domain";
 
-const DEFAULT_TARGET: SiteTarget = "preview";
+const DEFAULT_TARGET: SiteTarget = "domain";
 
 function targetFromEnvironment(value: string | undefined): SiteTarget {
   switch (value) {
