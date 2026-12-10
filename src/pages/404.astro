@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/paths";
+---
+
+<Base title="Not found" description="There’s nothing at this address." path={null}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Not found</p>
+      <h1 class="display">nothing here</h1>
+      <p class="lede">There’s no page at this address. <a href={href("/")}>Loom’s home page</a> is a good place to start.</p>
+    </header>
+  </div>
+</Base>

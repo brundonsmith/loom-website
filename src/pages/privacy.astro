@@ -1,0 +1,136 @@
+---
+import { contact } from "../data/loom";
+import Base from "../layouts/Base.astro";
+
+const effective = "December 10, 2026";
+---
+
+<Base
+  title="Privacy Policy"
+  description="Loom’s privacy policy, in plain words: no account, no analytics, no advertising and no tracking. Your library stays on your devices and in your own iCloud."
+  path="/privacy"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Loom Privacy Policy</p>
+      <h1 class="display">privacy</h1>
+      <p class="lede">
+        Loom is made by one person, Brandon Michael Smith, and it’s built to know as little about you as it can. This
+        page says plainly what happens to your information when you use it.
+      </p>
+    </header>
+
+    <div class="doc">
+      <p class="label">Effective {effective}</p>
+
+      <section aria-labelledby="short-title">
+        <h2 id="short-title">the short version</h2>
+        <ul class="bullets">
+          <li>Loom has no account and no sign-in of its own.</li>
+          <li>
+            Your library lives on your devices and, with Loom Plus, in your own private iCloud, which I can’t read.
+          </li>
+          <li>Loom has no analytics, no advertising and no tracking, and no data about you is ever sold.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="library-title">
+        <h2 id="library-title">your library</h2>
+        <p>
+          What you keep in Loom (your artists, albums and playlists, what you like and dislike, your listening history,
+          the podcasts you follow and where you are in their episodes) is stored on your device. Loom also keeps
+          artwork and details from the Apple Music catalog on your device, so your library shows quickly.
+        </p>
+        <p>
+          With Loom Plus, your devices share your library through iCloud. It’s kept in your own private iCloud
+          database, under your Apple Account, where Apple looks after it; I, the developer, have no way to read it.
+          Without Loom Plus, nothing is synced, and each device keeps its own.
+        </p>
+        <p>
+          To remove what Loom keeps on a device, delete the app. With Loom Plus, you can also remove Loom’s data from
+          iCloud, in your Apple Account’s iCloud storage settings.
+        </p>
+      </section>
+
+      <section aria-labelledby="music-title">
+        <h2 id="music-title">music and Apple Music</h2>
+        <p>
+          Loom plays music from Apple Music, through Apple’s MusicKit, under your Apple Account; that’s why it needs an
+          Apple Music subscription. With your permission, Loom reads your Apple Music library to bring it into Loom. It
+          never changes your Apple Music library.
+        </p>
+        <p>
+          Searching the catalog and playing music go to Apple, as they do in any app that uses Apple Music. What Apple
+          does with them is covered by <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.
+        </p>
+      </section>
+
+      <section aria-labelledby="podcasts-title">
+        <h2 id="podcasts-title">podcasts</h2>
+        <p>
+          When you search for a podcast, Loom sends the words you search for, and nothing else about you, to two podcast
+          directories, to find shows: Apple’s podcast directory and Podcast Index (<a href="https://podcastindex.org"
+            >podcastindex.org</a
+          >). As with any request over the internet, they see your device’s IP address. Podcast Index’s terms say it
+          keeps logs of requests for 90 days.
+        </p>
+        <p>
+          A search that looks like a feed’s address, or like it might hold a login (as a private feed from a paid
+          subscription can), is never sent to a directory.
+        </p>
+        <p>
+          Podcast feeds, artwork and episodes are fetched directly from their publishers’ servers, which see the
+          request as they would from any podcast app.
+        </p>
+        <p>
+          You can import your podcasts from an OPML file and export them to one. Those files go only where you put
+          them.
+        </p>
+      </section>
+
+      <section aria-labelledby="purchases-title">
+        <h2 id="purchases-title">purchases</h2>
+        <p>
+          Loom Plus is bought through the App Store, and Apple handles the payment. Loom learns only whether your Apple
+          Account holds Loom Plus, so that it can turn it on. I never see your payment details.
+        </p>
+      </section>
+
+      <section aria-labelledby="not-title">
+        <h2 id="not-title">what Loom doesn’t do</h2>
+        <p>
+          Loom has no analytics, no advertising and no tracking, and includes no third-party code that collects data. It
+          doesn’t sell information about you, or share it with anyone for advertising.
+        </p>
+      </section>
+
+      <section aria-labelledby="email-title">
+        <h2 id="email-title">if you write to me</h2>
+        <p>
+          If you send feedback by email, I use your message and your address only to read and answer it, and to make
+          Loom better.
+        </p>
+      </section>
+
+      <section aria-labelledby="children-title">
+        <h2 id="children-title">children</h2>
+        <p>
+          Loom isn’t directed at children under 13, and I don’t knowingly collect personal information from them (or
+          from anyone else, through the app).
+        </p>
+      </section>
+
+      <section aria-labelledby="changes-title">
+        <h2 id="changes-title">changes</h2>
+        <p>
+          If this policy changes, the new version will be posted on this page, with a new effective date.
+        </p>
+      </section>
+
+      <section aria-labelledby="questions-title">
+        <h2 id="questions-title">questions</h2>
+        <p>Write to <a href={`mailto:${contact}`}>{contact}</a>.</p>
+      </section>
+    </div>
+  </div>
+</Base>

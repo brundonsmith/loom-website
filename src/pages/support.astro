@@ -1,0 +1,140 @@
+---
+import { contact, plusPlans, requirements } from "../data/loom";
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/paths";
+---
+
+<Base
+  title="Support"
+  description="Help with Loom: how to reach the developer, the guide, and answers about Apple Music, your library, Loom Plus, purchases and Apple TV."
+  path="/support"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">Loom Support</p>
+      <h1 class="display">support</h1>
+      <p class="lede">Questions, problems and ideas are all welcome. Write to me, and I’ll answer.</p>
+    </header>
+
+    <div class="doc">
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">get in touch</h2>
+        <p class="address">{contact}</p>
+        <p><a href={`mailto:${contact}`}>Write an email</a></p>
+        <p class="secondary">
+          Loom is made by one person. Feature requests and bug reports are always welcome; for a bug, it helps to say
+          which device it happened on and what you were doing.
+        </p>
+      </section>
+
+      <section aria-labelledby="guide-title">
+        <h2 id="guide-title">the guide</h2>
+        <p>
+          How everything in Loom works is in <a href={href("/guide")}>the guide</a>, the same one that’s in Loom’s
+          settings.
+        </p>
+      </section>
+
+      <section aria-labelledby="questions-title">
+        <h2 id="questions-title">questions</h2>
+
+        <h3>Do I need Apple Music?</h3>
+        <p>
+          Yes. Loom streams the Apple Music catalog, so it needs an Apple Music subscription, and your permission to use
+          Apple Music. Without them, Loom still opens: its music sections are dimmed with a line saying why and a way to
+          fix it, and podcasts work as usual.
+        </p>
+
+        <h3>Where does my library come from?</h3>
+        <p>
+          From what you add. Search looks through Apple Music and your library together; add an artist or an album with
+          its +. Loom can also bring in your Apple Music library: your albums, artists, playlists, and your favorites.
+          Import again whenever you like, from settings.
+        </p>
+
+        <h3>Will Loom change my Apple Music library?</h3>
+        <p>
+          No. Importing goes one way, from Apple Music into Loom. Nothing you add, remove, like or dislike in Loom
+          changes your Apple Music library.
+        </p>
+
+        <h3>What is Loom Plus?</h3>
+        <p>
+          Keeping and playing your library is free, on every device. Loom Plus joins your devices together: your
+          library is the same everywhere, and any device can pick up what another was playing. It also comes with a few
+          finer settings: dark mode on the Mac, animation speed, custom podcast skip lengths, and keeping the screen on
+          during Now Playing.
+        </p>
+        <ul class="bullets">
+          {
+            plusPlans.map((plan) => (
+              <li>
+                {plan.name}: {plan.price} {plan.term}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="secondary">Prices are in US dollars, and vary by country.</p>
+
+        <h3>Does one purchase cover all my devices?</h3>
+        <p>
+          Yes. One purchase covers your iPhone, iPad, Mac and Apple TV, signed in with the same Apple Account. If Plus
+          doesn’t show on a device, restore your purchase there.
+        </p>
+
+        <h3>How do I restore a purchase?</h3>
+        <p>
+          In Loom’s settings, under Loom Plus (on the Mac and Apple TV, the plus section of Settings), choose restore
+          purchases. Loom asks the App Store, and turns Plus on for whatever your Apple Account holds.
+        </p>
+
+        <h3>How do I manage or cancel a subscription?</h3>
+        <p>
+          Subscriptions are Apple’s to manage. Open <a href="https://apps.apple.com/account/subscriptions"
+            >your subscriptions</a
+          > on iPhone, iPad or Mac, or on iPhone and iPad go to Settings, your name, then Subscriptions. On Apple TV,
+          open Settings, then Users and Accounts, choose your account, then Subscriptions.
+        </p>
+        <p>
+          When a subscription ends, your library stays on your devices and keeps playing. Your devices stop syncing with
+          each other, and Plus’s settings go back to their defaults. Nothing you chose is lost: it all applies again once you have Plus
+          again.
+        </p>
+
+        <h3>Can I get a refund?</h3>
+        <p>
+          Purchases are made with Apple, so refunds are Apple’s to decide. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.
+        </p>
+
+        <h3>Why is my Apple TV’s library empty?</h3>
+        <p>
+          On Apple TV, your library arrives with Loom Plus: the library you keep on your iPhone, iPad or Mac appears
+          there. Without Plus, you can still search and play anything in the Apple Music catalog.
+        </p>
+
+        <h3>Can I listen offline?</h3>
+        <p>
+          Loom can play the music you’ve downloaded with Apple’s Music app, but Apple doesn’t allow downloads to be
+          managed by other apps. Podcast episodes are downloaded and managed right in Loom.
+        </p>
+
+        <h3>What do I need?</h3>
+        <ul class="bullets">
+          <li>An Apple Music subscription.</li>
+          {
+            requirements.map((requirement) => (
+              <li>
+                {requirement.device}: {requirement.system}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3>What does Loom do with my information?</h3>
+        <p>
+          As little as it can. There’s no account, no analytics and no tracking. The details are in the <a href={href("/privacy")}>privacy policy</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

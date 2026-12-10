@@ -1,0 +1,777 @@
+---
+import { appStoreUrl, onAppStore } from "../../site.config";
+import GetIt from "../components/GetIt.astro";
+import Mark from "../components/Mark.astro";
+import Shot from "../components/Shot.astro";
+import { contact, plusPlans, requirements } from "../data/loom";
+import { shots } from "../data/shots";
+import { story } from "../data/story";
+import Base from "../layouts/Base.astro";
+import { canonical, deployed, href } from "../lib/paths";
+
+const description =
+  "Loom is a music-listening experience built on the Apple Music catalog, for iPhone, iPad, Mac and Apple TV. Curate your collection and listen to it with intention.";
+
+// A software application, free with in-app purchases. The offer is listed only once Loom is on the App Store.
+const structuredData: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Loom Music",
+  alternateName: "Loom",
+  description,
+  url: canonical("/"),
+  image: deployed("/og.png", Astro.site),
+  applicationCategory: "MultimediaApplication",
+  applicationSubCategory: "Music",
+  operatingSystem: "iOS 27, iPadOS 27, macOS 27, tvOS 27, watchOS 26",
+  author: { "@type": "Person", name: "Brandon Michael Smith" },
+  ...(onAppStore
+    ? {
+        installUrl: appStoreUrl,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: appStoreUrl },
+      }
+    : {}),
+};
+
+const builtToKeep = [
+  "Start by bringing in your Apple Music library. Loom never changes it.",
+  "Albums stay put. When one is changed or reissued in the Apple Music catalog, Loom repairs it, so what you meant to keep stays in your collection.",
+  "Mark what you like or dislike, and you can toggle whether music you dislike will be skipped during playback.",
+  "Make playlists out of songs, whole albums, or artists.",
+  "Follow your podcasts here too. They live in a separate queue, so you can always return to your music. Don’t listen to podcasts? The whole section can be hidden in settings.",
+];
+
+const phoneStrip = [
+  { shot: shots.iphoneNowPlaying, name: "now playing" },
+  { shot: shots.iphoneArtists, name: "artists" },
+  { shot: shots.iphoneQueue, name: "the queue" },
+  { shot: shots.iphonePlaylists, name: "playlists" },
+  { shot: shots.iphonePodcasts, name: "podcasts" },
+];
+
+const phoneWidths = [300, 450, 600, 900];
+const wideWidths = [640, 960, 1280, 1600, 2000];
+---
+
+<Base title="Loom Music: Celebrate your collection" description={description} path="/" structuredData={structuredData}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="label">Loom Music</p>
+    <h1 id="hero-title" class="display">For people who miss having a music&nbsp;library.</h1>
+    <p class="subtitle">Celebrate your collection</p>
+    <p class="lede hero-lede">
+      Loom is a music-listening experience built on the Apple Music catalog. Curate your collection and listen to it
+      with intention. Loom centers on the music you care about, not on algorithmic stations or feeds.
+    </p>
+    <GetIt class="hero-get" />
+
+    <div class="together">
+      <Shot
+        class="together-mac"
+        window
+        eager
+        src={shots.macAlbums.src}
+        alt={shots.macAlbums.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 64rem, 86vw"
+      />
+      <Shot
+        class="together-phone"
+        eager
+        order={2}
+        src={shots.iphoneAlbums.src}
+        alt={shots.iphoneAlbums.alt}
+        widths={phoneWidths}
+        sizes="(min-width: 82rem) 15rem, 24vw"
+      />
+      <p class="together-line">Curate at your desk. Carry it with you.</p>
+    </div>
+  </section>
+
+  <section class="device mac wrap" aria-labelledby="mac-title">
+    <div class="device-text">
+      <h2 id="mac-title" class="pivot">on the Mac</h2>
+      <p>
+        On the Mac, Loom is as good for tending your collection as for listening to it. Manage your library with
+        multi-select, drag and drop, keyboard shortcuts, and detailed views. Then when it’s time to listen, Now Playing
+        uses animation and ambient lighting to turn what’s playing into a piece of art. Your music becomes part of your
+        home.
+      </p>
+    </div>
+    <Shot
+      class="mac-now-playing"
+      window
+      src={shots.macNowPlaying.src}
+      alt={shots.macNowPlaying.alt}
+      widths={wideWidths}
+      sizes="(min-width: 82rem) 50rem, (min-width: 64rem) 62vw, 90vw"
+    />
+    <div class="pair">
+      <Shot
+        window
+        src={shots.macDragging.src}
+        alt={shots.macDragging.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 38rem, (min-width: 48rem) 45vw, 90vw"
+      />
+      <Shot
+        window
+        order={1}
+        src={shots.macPlaylist.src}
+        alt={shots.macPlaylist.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 38rem, (min-width: 48rem) 45vw, 90vw"
+      />
+    </div>
+  </section>
+
+  <section class="device phone" aria-labelledby="phone-title">
+    <div class="wrap">
+      <div class="device-text">
+      <h2 id="phone-title" class="pivot">on iPhone and iPad</h2>
+      <p>
+        On iPhone, Loom brings your collection into focus. Your music is the star, and everything else fades away. Your
+        library, out in the world with you, just like the old days. On iPad, it expands to fill your view.
+      </p>
+      </div>
+    </div>
+    <div class="wrap strip-wrap">
+      <ul class="strip" role="list" tabindex="0" aria-label="Loom on iPhone">
+        {
+          phoneStrip.map(({ shot, name }, index) => (
+            <li>
+              <Shot
+                order={index}
+                src={shot.src}
+                alt={shot.alt}
+                widths={phoneWidths}
+                sizes="(min-width: 82rem) 14rem, (min-width: 64rem) 17vw, 58vw"
+                caption={name}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="wrap ipad">
+      <Shot
+        class="ipad-sections"
+        src={shots.ipadSections.src}
+        alt={shots.ipadSections.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 52rem, (min-width: 64rem) 64vw, 90vw"
+      />
+      <Shot
+        class="ipad-now-playing"
+        order={1}
+        src={shots.ipadNowPlaying.src}
+        alt={shots.ipadNowPlaying.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 26rem, (min-width: 64rem) 30vw, 70vw"
+      />
+    </div>
+  </section>
+
+  <section class="device tv wrap" aria-labelledby="tv-title">
+    <div class="device-text">
+      <h2 id="tv-title" class="pivot">on Apple TV</h2>
+      <p>
+        On Apple TV, Loom brings your library to the big screen. Your music and podcasts can fill your living space,
+        both audibly and visually.
+      </p>
+    </div>
+    <Shot
+      class="tv-albums"
+      src={shots.tvAlbums.src}
+      alt={shots.tvAlbums.alt}
+      widths={wideWidths}
+      sizes="(min-width: 82rem) 62rem, 90vw"
+    />
+    <div class="pair">
+      <Shot
+        src={shots.tvNowPlaying.src}
+        alt={shots.tvNowPlaying.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 38rem, (min-width: 48rem) 45vw, 90vw"
+      />
+      <Shot
+        order={1}
+        src={shots.tvArtist.src}
+        alt={shots.tvArtist.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 38rem, (min-width: 48rem) 45vw, 90vw"
+      />
+    </div>
+    <p class="label tv-note">Shown with Loom Plus</p>
+  </section>
+
+  <section class="also wrap" aria-label="Apple Watch and CarPlay">
+    <Shot
+      class="watch"
+      src={shots.watchNowPlaying.src}
+      alt={shots.watchNowPlaying.alt}
+      widths={[208, 416]}
+      sizes="10rem"
+    />
+    <p class="title">Loom also supports Apple Watch and CarPlay.</p>
+  </section>
+
+  <section class="collection wrap" aria-labelledby="collection-title">
+    <h2 id="collection-title" class="pivot">artists and albums</h2>
+    <div class="collection-artists">
+      <p class="lede">
+        Your artists are the musicians you have a relationship with. The ones you want to keep up with, or have as the
+        backdrop to your life. Add an artist and everything they’ve made comes with them, along with whatever they
+        release next.
+      </p>
+      <Shot
+        window
+        src={shots.macArtists.src}
+        alt={shots.macArtists.alt}
+        widths={wideWidths}
+        sizes="(min-width: 82rem) 46rem, (min-width: 64rem) 56vw, 90vw"
+      />
+    </div>
+    <div class="collection-albums">
+      <Shot
+        class="album-phone"
+        src={shots.iphoneAlbum.src}
+        alt={shots.iphoneAlbum.alt}
+        widths={phoneWidths}
+        sizes="(min-width: 82rem) 17rem, (min-width: 64rem) 21vw, 60vw"
+      />
+      <p class="lede">
+        Your albums are the CDs on your shelf. The ones you put on, one at a time, and get to know better with each
+        listen.
+      </p>
+    </div>
+  </section>
+
+  <section class="keep wrap" aria-labelledby="keep-title">
+    <h2 id="keep-title" class="pivot">built to keep</h2>
+    <ul class="lines keep-list">
+      {builtToKeep.map((line) => <li>{line}</li>)}
+    </ul>
+  </section>
+
+  <section class="plus wrap" aria-labelledby="plus-title">
+    <div class="plus-text">
+      <h2 id="plus-title" class="pivot">loom <span class="plus-mark">plus</span></h2>
+      <p class="lede">Keeping and playing your library is free, on every device. Each device plays on its own.</p>
+      <p>
+        Loom Plus joins them together. Your library is the same everywhere, and any device can pick up what another was
+        playing. Plus also comes with a few finer settings: dark mode on the Mac, animation speed, custom podcast skip
+        lengths, and keeping the screen on during Now Playing.
+      </p>
+      <p>Subscribe by the month or the year, or pay once and own Loom Plus forever.</p>
+      <dl class="lines plans">
+        {
+          plusPlans.map((plan) => (
+            <div>
+              <dt class="label">{plan.name}</dt>
+              <dd>
+                <span class="price">{plan.price}</span> {plan.term}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="fine">Prices are in US dollars, and vary by country.</p>
+      <p>
+        One purchase covers your iPhone, iPad, Mac and Apple TV. Unsubscribe any time, and your library will stick
+        around on your devices.
+      </p>
+      <p class="heading">At $14.99, a year of Plus costs about what a CD did.</p>
+      <p>On Apple TV, your library arrives with Loom Plus.</p>
+    </div>
+    <Shot
+      class="plus-shot"
+      src={shots.iphoneDevices.src}
+      alt={shots.iphoneDevices.alt}
+      widths={phoneWidths}
+      sizes="(min-width: 82rem) 18rem, (min-width: 64rem) 22vw, 64vw"
+      caption="Another device, and what it’s playing, with Loom Plus."
+    />
+  </section>
+
+  <section class="need wrap" aria-labelledby="need-title">
+    <h2 id="need-title" class="pivot">what you need</h2>
+    <p class="lede">Loom streams the Apple Music catalog, so it needs an Apple Music subscription.</p>
+    <dl class="lines requirements">
+      {
+        requirements.map((requirement) => (
+          <div>
+            <dt class="label">{requirement.device}</dt>
+            <dd>{requirement.system}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="developer wrap" aria-labelledby="developer-title">
+    <h2 id="developer-title" class="pivot">from the developer</h2>
+    <p class="lede">
+      I built Loom because I wanted it, and decided maybe others would too. I’ll keep making it better, because I want
+      it to keep getting better for me. Feature requests and bug reports are always welcome:
+    </p>
+    <p class="address">{contact}</p>
+    <p><a href={`mailto:${contact}`}>Write an email</a></p>
+    {
+      story && (
+        <p class="story-link">
+          <a href={href("/story")}>{story.meta.title}</a>
+        </p>
+      )
+    }
+  </section>
+
+  <section class="closing wrap" aria-label="Get Loom">
+    <Mark class="closing-mark" />
+    <p class="closing-name">loom</p>
+    <GetIt />
+  </section>
+</Base>
+
+<style>
+  /* ——— Hero ——— */
+
+  .hero {
+    padding-top: clamp(3rem, 10vw, 8rem);
+  }
+
+  .hero .label {
+    margin-bottom: var(--xl);
+  }
+
+  .hero h1 {
+    max-width: 15em;
+  }
+
+  .subtitle {
+    margin-top: var(--xl);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--ink-2);
+  }
+
+  .hero-lede {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    max-width: 34rem;
+  }
+
+  .hero-get {
+    margin-top: var(--xxl);
+  }
+
+  /* The Mac and the iPhone, together: the window in the room, the phone standing in front of it. */
+  .together {
+    position: relative;
+    margin-top: clamp(3.5rem, 9vw, 7rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+
+  .together-mac {
+    width: 88%;
+  }
+
+  .together-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    max-width: 15rem;
+  }
+
+  .together-line {
+    margin-top: var(--xl);
+    max-width: 60%;
+    font-weight: 350;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  @media (min-width: 64rem) {
+    .together-mac {
+      width: 82%;
+    }
+
+    .together-phone {
+      right: 5%;
+      bottom: -1rem;
+      width: 19%;
+    }
+  }
+
+  /* ——— Devices ——— */
+
+  section + section {
+    margin-top: clamp(6rem, 14vw, 11rem);
+  }
+
+  .device-text {
+    max-width: 38rem;
+  }
+
+  .device-text p {
+    margin-top: var(--xl);
+  }
+
+  .mac-now-playing,
+  .tv-albums {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .pair {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    /* The second of a pair stands a little lower, as objects placed by hand would. */
+    .pair > :nth-child(2) {
+      margin-top: clamp(2rem, 6vw, 5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .mac {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: end;
+    }
+
+    .mac .device-text {
+      padding-bottom: var(--xxl);
+    }
+
+    .mac .mac-now-playing {
+      margin-top: 0;
+    }
+
+    .mac .pair {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* The iPhone's screens in a row that runs off the edge on a phone, inviting a swipe, as the app's sections do. */
+  .strip-wrap {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 58vw;
+    gap: var(--xl);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--s) var(--gutter) var(--xxl);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .strip > li {
+    scroll-snap-align: start;
+  }
+
+  .strip :global(figcaption) {
+    text-transform: lowercase;
+  }
+
+  @media (min-width: 64rem) {
+    .strip {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(1.25rem, 2.5vw, 2.5rem);
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    /* Staggered heights, as objects floating at different depths. */
+    .strip > li:nth-child(even) {
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+
+  .ipad {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .ipad-now-playing {
+    width: 78%;
+    justify-self: end;
+  }
+
+  @media (min-width: 64rem) {
+    .ipad {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: end;
+    }
+
+    .ipad-now-playing {
+      width: 100%;
+      margin-bottom: -2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .tv {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .tv .device-text {
+      padding-top: var(--xxxl);
+    }
+
+    .tv .tv-albums {
+      margin-top: 0;
+    }
+
+    .tv .pair,
+    .tv .tv-note {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .tv-note {
+    margin-top: var(--xl);
+  }
+
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--xl) clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .also .watch {
+    width: 8rem;
+    flex: none;
+  }
+
+  .also .title {
+    flex: 1 1 16rem;
+    max-width: 30rem;
+  }
+
+  @media (min-width: 64rem) {
+    .also {
+      padding-left: calc(100% / 12 * 4 + clamp(2rem, 4vw, 4rem));
+    }
+
+    .also .watch {
+      width: 10rem;
+    }
+  }
+
+  /* ——— Artists and albums ——— */
+
+  .collection-artists,
+  .collection-albums {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .collection .lede {
+    max-width: 30rem;
+  }
+
+  .album-phone {
+    width: 62%;
+    max-width: 17rem;
+  }
+
+  @media (min-width: 64rem) {
+    .collection-artists {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .collection-albums {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+      margin-top: clamp(4rem, 8vw, 7rem);
+    }
+
+    .album-phone {
+      width: 100%;
+      justify-self: end;
+    }
+
+    .collection-albums .lede {
+      max-width: 26rem;
+    }
+  }
+
+  /* ——— Built to keep ——— */
+
+  .keep-list {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    max-width: 46rem;
+  }
+
+  .keep-list > li {
+    padding-block: var(--xl);
+  }
+
+  @media (min-width: 64rem) {
+    .keep-list {
+      margin-left: calc(100% / 12 * 4 + clamp(2rem, 4vw, 4rem));
+    }
+  }
+
+  /* ——— Loom Plus ——— */
+
+  .plus {
+    display: grid;
+    gap: clamp(3rem, 6vw, 4rem);
+  }
+
+  .plus-text {
+    max-width: 38rem;
+  }
+
+  .plus-text > * + * {
+    margin-top: var(--l);
+  }
+
+  .plus-text .lede {
+    margin-top: var(--xl);
+  }
+
+  .plans {
+    margin-top: var(--xxl);
+  }
+
+  .plans > div,
+  .requirements > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--l);
+    border-top: 1px solid var(--line);
+    padding-block: var(--l);
+  }
+
+  .plans > div:last-child,
+  .requirements > div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plans dd,
+  .requirements dd {
+    margin: 0;
+    text-align: right;
+  }
+
+  .price {
+    font-weight: 300;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .fine {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
+  .plus .heading {
+    margin-top: var(--xxl);
+  }
+
+  .plus-shot {
+    width: 64%;
+    max-width: 18rem;
+  }
+
+  @media (min-width: 64rem) {
+    .plus {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .plus-shot {
+      width: 100%;
+      justify-self: center;
+      margin-top: clamp(5rem, 9vw, 8rem);
+    }
+  }
+
+  /* ——— What you need, from the developer ——— */
+
+  .need .lede,
+  .developer .lede {
+    margin-top: var(--xl);
+    max-width: 36rem;
+  }
+
+  .requirements {
+    margin-top: var(--xxl);
+    max-width: 36rem;
+  }
+
+  .requirements dd {
+    text-align: left;
+  }
+
+  .requirements > div {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+  }
+
+  .developer .address {
+    margin-top: var(--xl);
+  }
+
+  .developer .address + p {
+    margin-top: var(--s);
+  }
+
+  .story-link {
+    margin-top: var(--xxl);
+    font-weight: 300;
+    font-size: 1.5rem;
+  }
+
+  /* ——— Closing ——— */
+
+  .closing {
+    display: grid;
+    justify-items: start;
+    gap: var(--l);
+  }
+
+  .closing-mark {
+    width: 4.5rem;
+    height: auto;
+  }
+
+  .closing-name {
+    font-weight: 300;
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+</style>

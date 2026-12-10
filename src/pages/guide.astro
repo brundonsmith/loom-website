@@ -1,0 +1,227 @@
+---
+import GuideText from "../components/GuideText.astro";
+import Base from "../layouts/Base.astro";
+import { type Device, deviceLabel, deviceNames, devices, parseGuide, withCondition } from "../lib/guide";
+import guideSource from "../text/guide.md?raw";
+
+// The app's own guide, a copy kept by `bun run sync-guide`. Every device's lines show, each labelled with its devices;
+// the switch (pure CSS, so it works without JavaScript) narrows the page to one device's.
+const topics = parseGuide(guideSource);
+
+const dataFor = (forDevices: readonly Device[]): string | undefined =>
+  forDevices.length === devices.length ? undefined : forDevices.join(" ");
+---
+
+<Base
+  title="Guide"
+  description="How Loom works: your library, importing from Apple Music, playlists, likes and dislikes, podcasts, your devices, Loom Plus and keyboard shortcuts."
+  path="/guide"
+>
+  <div class="wrap guide">
+    <header class="page-head">
+      <p class="label">Loom Guide</p>
+      <h1 class="display">the guide</h1>
+      <p class="lede">How Loom works, in the words of the guide inside the app.</p>
+    </header>
+
+    <div class="guide-body">
+      <aside class="guide-side">
+        <fieldset class="device-switch">
+          <legend class="label">Show for</legend>
+          <div class="choices">
+            <label><input type="radio" name="device" value="all" checked /> <span>every device</span></label>
+            {
+              devices.map((device) => (
+                <label>
+                  <input type="radio" name="device" value={device} id={`show-${device}`} /> <span>{deviceNames[device]}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <nav class="topics-nav" aria-label="Topics">
+          <ul>
+            {
+              topics.map((topic) => (
+                <li data-for={dataFor(topic.devices)}>
+                  <a href={`#${topic.slug}`}>{topic.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="topics">
+        {
+          topics.map((topic) => (
+            <section id={topic.slug} class="topic" data-for={dataFor(topic.devices)} aria-labelledby={`${topic.slug}-title`}>
+              <h2 id={`${topic.slug}-title`}>{topic.title}</h2>
+              {topic.paragraphs.map((paragraph) => (
+                <p data-for={paragraph.devices === null ? undefined : paragraph.devices.join(" ")}>
+                  {paragraph.devices !== null && <><span class="label device">{deviceLabel(paragraph.devices)}</span>{" "}</>}
+                  <GuideText
+                    content={paragraph.condition === null ? paragraph.content : withCondition(paragraph.condition, paragraph.content)}
+                  />
+                </p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .guide-body {
+    display: grid;
+    gap: var(--xxxl);
+  }
+
+  @media (min-width: 64rem) {
+    .guide-body {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .guide-side {
+      position: sticky;
+      top: var(--xl);
+    }
+  }
+
+  .device-switch {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .device-switch legend {
+    padding: 0;
+    margin-bottom: var(--s);
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    font-weight: 350;
+    font-size: 1.15rem;
+  }
+
+  .choices label {
+    position: relative;
+    cursor: pointer;
+    color: var(--ink-2);
+    transition: color var(--hover-out) ease;
+  }
+
+  .choices label:hover {
+    color: var(--ink);
+    transition-duration: var(--hover-in);
+  }
+
+  .choices input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+  }
+
+  .choices label:has(input:checked) {
+    color: var(--ink);
+  }
+
+  .choices label span {
+    display: inline-block;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--standard) ease;
+  }
+
+  .choices label:has(input:checked) span {
+    border-bottom-color: var(--ink);
+  }
+
+  .choices label:has(input:focus-visible) span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Without :has(), the switch couldn't do anything: it isn't shown, and every device's lines are. */
+  @supports not selector(:has(*)) {
+    .device-switch {
+      display: none;
+    }
+  }
+
+  .topics-nav {
+    margin-top: var(--xxl);
+  }
+
+  .topics-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .topics-nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+
+  .topics-nav a:hover {
+    color: var(--ink);
+  }
+
+  @media (min-width: 64rem) {
+    .topics-nav ul {
+      display: block;
+    }
+
+    .topics-nav li + li {
+      margin-top: 0.3rem;
+    }
+  }
+
+  .topics {
+    max-width: 40rem;
+  }
+
+  .topic {
+    border-top: 1px solid var(--line);
+    padding-top: var(--xl);
+    padding-bottom: var(--xxxl);
+  }
+
+  .topic h2 {
+    font-weight: 300;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--l);
+  }
+
+  .topic p + p {
+    margin-top: 0.85em;
+  }
+
+  .device {
+    margin-right: 0.35em;
+    white-space: nowrap;
+  }
+
+  /* One device's lines: everything for other devices fades from the page. */
+  .guide:has(#show-mac:checked) [data-for]:not([data-for~="mac"]),
+  .guide:has(#show-iphone:checked) [data-for]:not([data-for~="iphone"]),
+  .guide:has(#show-ipad:checked) [data-for]:not([data-for~="ipad"]) {
+    display: none;
+  }
+</style>

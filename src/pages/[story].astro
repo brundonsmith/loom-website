@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from "astro";
+import { story } from "../data/story";
+import Base from "../layouts/Base.astro";
+
+// /story exists only once src/text/story.md does (src/data/story.ts).
+export const getStaticPaths = (() =>
+  story === undefined ? [] : [{ params: { story: "story" } }]) satisfies GetStaticPaths;
+
+if (story === undefined) throw new Error("/story was built without src/text/story.md");
+const { meta, Content } = story;
+---
+
+<Base title={meta.title} description={meta.description ?? "Why Loom was made, from the developer."} path="/story">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label">From the developer</p>
+      <h1 class="display">{meta.title}</h1>
+    </header>
+    <article class="doc story">
+      <Content />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .story :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .story {
+    font-size: 1.15em;
+  }
+</style>
