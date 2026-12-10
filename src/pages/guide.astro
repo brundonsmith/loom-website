@@ -1,12 +1,22 @@
 ---
 import GuideText from "../components/GuideText.astro";
+import { feedbackLine } from "../data/loom";
 import Base from "../layouts/Base.astro";
-import { type Device, deviceLabel, deviceNames, devices, parseGuide, withCondition } from "../lib/guide";
+import {
+  type Device,
+  deviceLabel,
+  deviceNames,
+  devices,
+  parseGuide,
+  withCondition,
+  withSiteFeedback,
+} from "../lib/guide";
 import guideSource from "../text/guide.md?raw";
 
 // The app's own guide, a copy kept by `bun run sync-guide`. Every device's lines show, each labelled with its devices;
-// the switch (pure CSS, so it works without JavaScript) narrows the page to one device's.
-const topics = parseGuide(guideSource);
+// the switch (pure CSS, so it works without JavaScript) narrows the page to one device's. The feedback topic shows the
+// site's own plain line (withSiteFeedback).
+const topics = withSiteFeedback(parseGuide(guideSource), feedbackLine);
 
 const dataFor = (forDevices: readonly Device[]): string | undefined =>
   forDevices.length === devices.length ? undefined : forDevices.join(" ");

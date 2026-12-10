@@ -27,7 +27,7 @@ Search looks through Apple Music and your library together. Add an artist or an 
 
 Removing something from Loom never changes your Apple Music library.
 
-## importing from apple music
+## importing from Apple Music
 
 Loom can bring in your Apple Music library: your albums, artists, playlists, and your favorites. By default, an album
 will be brought over if any of its songs are in your library. Whole artists will be brought over if you’ve got several
@@ -115,8 +115,8 @@ Loom Plus joins your devices together. Your library, likes, playlists, listening
 everywhere, and any device can pick up what another was playing. Plus also comes with a few finer settings: dark mode on
 the Mac, animation speed, custom podcast skip lengths, and keeping the screen on during Now Playing.
 
-Subscribe by the month or the year, or pay once and own Loom Plus forever. One purchase covers your iPhone, iPad and
-Mac. Unsubscribe any time, and your library will stick around on your devices.
+Subscribe by the month or the year, or pay once and own Loom Plus forever. One purchase covers your iPhone, iPad, Mac
+and Apple TV. Unsubscribe any time, and your library will stick around on your devices.
 
 ## offline
 

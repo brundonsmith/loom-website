@@ -1,5 +1,5 @@
 ---
-import { contact } from "../data/loom";
+import { contact, developer } from "../data/loom";
 import Base from "../layouts/Base.astro";
 
 const effective = "December 10, 2026";
@@ -7,7 +7,7 @@ const effective = "December 10, 2026";
 
 <Base
   title="Privacy Policy"
-  description="Loom’s privacy policy, in plain words: no account, no analytics, no advertising and no tracking. Your library stays on your devices and in your own iCloud."
+  description="Loom’s privacy policy: no account, no analytics, no advertising and no tracking. Your library stays on your devices and in your own iCloud."
   path="/privacy"
 >
   <div class="wrap">
@@ -15,8 +15,8 @@ const effective = "December 10, 2026";
       <p class="label">Loom Privacy Policy</p>
       <h1 class="display">privacy</h1>
       <p class="lede">
-        Loom is made by one person, Brandon Michael Smith, and it’s built to know as little about you as it can. This
-        page says plainly what happens to your information when you use it.
+        Loom Music is developed by {developer} (“we”, “us”). This policy describes what happens to your information
+        when you use Loom. Questions about this policy: <a href={`mailto:${contact}`}>{contact}</a>.
       </p>
     </header>
 
@@ -28,7 +28,8 @@ const effective = "December 10, 2026";
         <ul class="bullets">
           <li>Loom has no account and no sign-in of its own.</li>
           <li>
-            Your library lives on your devices and, with Loom Plus, in your own private iCloud, which I can’t read.
+            Your library is stored on your devices and, with Loom Plus, in your own private iCloud. We have no way to
+            read it.
           </li>
           <li>Loom has no analytics, no advertising and no tracking, and no data about you is ever sold.</li>
         </ul>
@@ -43,7 +44,7 @@ const effective = "December 10, 2026";
         </p>
         <p>
           With Loom Plus, your devices share your library through iCloud. It’s kept in your own private iCloud
-          database, under your Apple Account, where Apple looks after it; I, the developer, have no way to read it.
+          database, under your Apple Account, and managed by Apple. We have no way to read it.
           Without Loom Plus, nothing is synced, and each device keeps its own.
         </p>
         <p>
@@ -92,7 +93,7 @@ const effective = "December 10, 2026";
         <h2 id="purchases-title">purchases</h2>
         <p>
           Loom Plus is bought through the App Store, and Apple handles the payment. Loom learns only whether your Apple
-          Account holds Loom Plus, so that it can turn it on. I never see your payment details.
+          Account holds Loom Plus, so that it can turn it on. We never see your payment details.
         </p>
       </section>
 
@@ -105,18 +106,17 @@ const effective = "December 10, 2026";
       </section>
 
       <section aria-labelledby="email-title">
-        <h2 id="email-title">if you write to me</h2>
+        <h2 id="email-title">if you email us</h2>
         <p>
-          If you send feedback by email, I use your message and your address only to read and answer it, and to make
-          Loom better.
+          If you email us, we use your message and your address only to read and reply to it, and to improve Loom.
         </p>
       </section>
 
       <section aria-labelledby="children-title">
         <h2 id="children-title">children</h2>
         <p>
-          Loom isn’t directed at children under 13, and I don’t knowingly collect personal information from them (or
-          from anyone else, through the app).
+          Loom isn’t directed at children under 13, and we don’t knowingly collect personal information from them. We
+          don’t collect personal information from anyone through the app.
         </p>
       </section>
 

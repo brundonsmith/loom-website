@@ -3,7 +3,7 @@ import { appStoreUrl, onAppStore } from "../../site.config";
 import GetIt from "../components/GetIt.astro";
 import Mark from "../components/Mark.astro";
 import Shot from "../components/Shot.astro";
-import { contact, plusPlans, requirements } from "../data/loom";
+import { contact, developer, feedbackLine, plusPlans, requirements } from "../data/loom";
 import { shots } from "../data/shots";
 import { story } from "../data/story";
 import Base from "../layouts/Base.astro";
@@ -24,7 +24,7 @@ const structuredData: Record<string, unknown> = {
   applicationCategory: "MultimediaApplication",
   applicationSubCategory: "Music",
   operatingSystem: "iOS 27, iPadOS 27, macOS 27, tvOS 27, watchOS 26",
-  author: { "@type": "Person", name: "Brandon Michael Smith" },
+  author: { "@type": "Person", name: developer },
   ...(onAppStore
     ? {
         installUrl: appStoreUrl,
@@ -308,12 +308,9 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     </dl>
   </section>
 
-  <section class="developer wrap" aria-labelledby="developer-title">
-    <h2 id="developer-title" class="pivot">from the developer</h2>
-    <p class="lede">
-      I built Loom because I wanted it, and decided maybe others would too. I’ll keep making it better, because I want
-      it to keep getting better for me. Feature requests and bug reports are always welcome:
-    </p>
+  <section class="feedback wrap" aria-labelledby="feedback-title">
+    <h2 id="feedback-title" class="pivot">feedback</h2>
+    <p class="lede">{feedbackLine}</p>
     <p class="address">{contact}</p>
     <p><a href={`mailto:${contact}`}>Write an email</a></p>
     {
@@ -720,10 +717,10 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     }
   }
 
-  /* ——— What you need, from the developer ——— */
+  /* ——— What you need, feedback ——— */
 
   .need .lede,
-  .developer .lede {
+  .feedback .lede {
     margin-top: var(--xl);
     max-width: 36rem;
   }
@@ -741,11 +738,11 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     grid-template-columns: 8.5rem minmax(0, 1fr);
   }
 
-  .developer .address {
+  .feedback .address {
     margin-top: var(--xl);
   }
 
-  .developer .address + p {
+  .feedback .address + p {
     margin-top: var(--s);
   }
 

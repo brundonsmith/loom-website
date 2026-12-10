@@ -46,7 +46,8 @@ bun run sync-guide
 
 It copies the guide into `src/text/guide.md` and checks it still parses. Any marker the site doesn't know (a word in
 square brackets) fails the build, so nothing bracketed can reach the page by mistake; `src/lib/guide.ts` describes
-the format.
+the format. The page shows every topic as the app has it except "feedback", which shows the site's own feedback line
+and address instead (`withSiteFeedback` in `src/lib/guide.ts`).
 
 ### Icons and the social image
 
@@ -83,7 +84,7 @@ description: One sentence for search results and link previews. (Optional.)
 The story, in Markdown.
 ```
 
-That's all: the build then makes `/story`, and links to it from the footer and the home page's "from the developer",
+That's all: the build then makes `/story`, and links to it from the footer and the home page's "feedback" section,
 and lists it in the sitemap. Until the file exists, none of that appears. A story without a `title` fails the build.
 
 ## Moving to loommusic.app
@@ -117,6 +118,6 @@ has the Reserved Font Name "Selawik", and a subset would be a Modified Version t
 
 ## Licence
 
-The site's code is © 2026 Brandon Michael Smith. Loom's name, mark and screenshots are not licensed for reuse.
+The site's code is © 2026 Brandon Smith. Loom's name, mark and screenshots are not licensed for reuse.
 Selawik is under its own licence, above. Apple, Apple Music, Apple TV, Apple Watch, CarPlay, iPad, iPhone and Mac are
 trademarks of Apple Inc., registered in the U.S. and other countries.

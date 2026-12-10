@@ -2,6 +2,12 @@
 
 export const contact = "contact@loommusic.app";
 
+/** The invitation shown beside the contact address, on the home page and as the guide's feedback topic. */
+export const feedbackLine = "Feature requests and bug reports are always welcome.";
+
+/** Who is responsible for Loom, as the privacy policy and the structured data name them. */
+export const developer = "Brandon Smith";
+
 export interface PlusPlan {
   name: string;
   price: string;

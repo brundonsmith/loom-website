@@ -1,5 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { deviceLabel, GuideFormatError, parseGuide, parseParagraph, slugify, withCondition } from "./guide";
+import {
+  deviceLabel,
+  GuideFormatError,
+  parseGuide,
+  parseParagraph,
+  slugify,
+  withCondition,
+  withSiteFeedback,
+} from "./guide";
 
 const header = "# The guide’s text\n\nNotes for editors: `[Mac]` and the like.\n\n";
 
@@ -86,5 +94,23 @@ describe("words", () => {
   test("slugs", () => {
     expect(slugify("an artist’s music")).toBe("an-artists-music");
     expect(slugify("importing from apple music")).toBe("importing-from-apple-music");
+  });
+});
+
+describe("withSiteFeedback", () => {
+  test("shows the site's line and the address as the feedback topic, and leaves the rest alone", () => {
+    const topics = parseGuide("## siri\n\n[iPhone, iPad] Ask Siri.\n\n## feedback\n\nI built it. Write: [contact]\n");
+    const [siri, feedback] = withSiteFeedback(topics, "Welcome.");
+    expect(siri).toEqual(topics[0]);
+    expect(feedback?.title).toBe("feedback");
+    expect(feedback?.paragraphs.map((p) => p.content)).toEqual([
+      [{ kind: "text", text: "Welcome." }],
+      [{ kind: "contact" }],
+    ]);
+  });
+
+  test("changes nothing when there's no feedback topic", () => {
+    const topics = parseGuide("## a\n\nText.\n");
+    expect(withSiteFeedback(topics, "Welcome.")).toEqual(topics);
   });
 });

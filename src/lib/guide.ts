@@ -166,3 +166,20 @@ export function withCondition(condition: Condition, content: readonly Inline[]):
   const text = isName ? first.text : first.text.charAt(0).toLowerCase() + first.text.slice(1);
   return [{ kind: "text", text: lead[condition] + text }, ...rest];
 }
+
+/**
+ * The guide as the site shows it: the app's "feedback" topic is in its developer's own voice, so the site shows its
+ * plain feedback line and the contact address there instead. Every other topic is the app's, unchanged.
+ */
+export function withSiteFeedback(topics: readonly Topic[], line: string): Topic[] {
+  const plain = (content: readonly Inline[]): Paragraph => ({ devices: null, condition: null, content });
+  return topics.map((topic) =>
+    topic.slug === "feedback"
+      ? {
+          ...topic,
+          paragraphs: [plain([{ kind: "text", text: line }]), plain([{ kind: "contact" }])],
+          devices,
+        }
+      : topic,
+  );
+}
