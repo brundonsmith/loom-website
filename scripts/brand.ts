@@ -118,7 +118,7 @@ async function text(words: string, face: "Light", size: number, color: string): 
 }
 
 const wordmark = await text("loom", "Light", 230, ink);
-const line = await text("For people who miss having a music library.", "Light", 40, "#5E5652");
+const line = await text("For people who love their music.", "Light", 40, "#5E5652");
 const wordmarkInfo = await sharp(wordmark).metadata();
 const textX = markX + markHeight * (markBounds.width / markBounds.height) + 70;
 
