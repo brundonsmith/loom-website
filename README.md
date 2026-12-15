@@ -10,7 +10,7 @@ GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 | Path       | Source                    |                                                                           |
 | ---------- | ------------------------- | ------------------------------------------------------------------------- |
-| `/`        | `src/pages/index.astro`   | What Loom is, on each device, Loom Plus, what you need                    |
+| `/`        | `src/pages/index.astro`   | What Loom is, on each device, Loom Plus                                   |
 | `/guide`   | `src/pages/guide.astro`   | The in-app guide, from `src/text/guide.md`, with a switch for each device |
 | `/support` | `src/pages/support.astro` | How to get in touch, and common questions                                 |
 | `/privacy` | `src/pages/privacy.astro` | The privacy policy                                                        |
@@ -32,7 +32,7 @@ bun run preview        # serves dist/
 bun run format         # Biome, writing its fixes
 ```
 
-Content lives in the `.astro` pages, with the shared facts (contact address, Loom Plus prices, requirements) in
+Content lives in the `.astro` pages, with the shared facts (contact address, Loom Plus prices) in
 `src/data/loom.ts` and the screenshots and their descriptions in `src/data/shots.ts`.
 
 ### The guide

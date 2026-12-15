@@ -20,18 +20,3 @@ export const plusPlans: readonly PlusPlan[] = [
   { name: "Yearly", price: "$14.99", term: "a year" },
   { name: "Loom Plus Lifetime Purchase", price: "$39.99", term: "once" },
 ];
-
-export interface Requirement {
-  device: string;
-  system: string;
-}
-
-/** Each app's minimum system (project.yml's deployment targets). */
-export const requirements: readonly Requirement[] = [
-  { device: "iPhone", system: "iOS 27 or later" },
-  { device: "iPad", system: "iPadOS 27 or later" },
-  { device: "Mac", system: "macOS 27 or later" },
-  { device: "Apple TV", system: "tvOS 27 or later" },
-  { device: "Apple Watch", system: "watchOS 26 or later, with Loom on iPhone" },
-  { device: "CarPlay", system: "With Loom on iPhone" },
-];

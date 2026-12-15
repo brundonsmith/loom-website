@@ -1,5 +1,5 @@
 ---
-import { contact, plusPlans, requirements } from "../data/loom";
+import { contact, plusPlans } from "../data/loom";
 import Base from "../layouts/Base.astro";
 import { href } from "../lib/paths";
 ---
@@ -117,18 +117,6 @@ import { href } from "../lib/paths";
           Yes. Loom plays the music you’ve downloaded with Apple’s Music app, where music downloads are managed.
           Podcast episodes are downloaded and managed right in Loom.
         </p>
-
-        <h3>What do I need?</h3>
-        <ul class="bullets">
-          <li>An Apple Music subscription.</li>
-          {
-            requirements.map((requirement) => (
-              <li>
-                {requirement.device}: {requirement.system}
-              </li>
-            ))
-          }
-        </ul>
 
         <h3>What does Loom do with my information?</h3>
         <p>

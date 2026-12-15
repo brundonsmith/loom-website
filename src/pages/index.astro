@@ -3,7 +3,7 @@ import { appStoreUrl, onAppStore } from "../../site.config";
 import GetIt from "../components/GetIt.astro";
 import Mark from "../components/Mark.astro";
 import Shot from "../components/Shot.astro";
-import { contact, developer, feedbackLine, plusPlans, requirements } from "../data/loom";
+import { contact, developer, feedbackLine, plusPlans } from "../data/loom";
 import { shots } from "../data/shots";
 import { story } from "../data/story";
 import Base from "../layouts/Base.astro";
@@ -291,21 +291,6 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
       sizes="(min-width: 82rem) 18rem, (min-width: 64rem) 22vw, 64vw"
       caption="Another device, and what it’s playing, with Loom Plus."
     />
-  </section>
-
-  <section class="need wrap" aria-labelledby="need-title">
-    <h2 id="need-title" class="pivot">what you need</h2>
-    <p class="lede">Loom streams the Apple Music catalog, so it needs an Apple Music subscription.</p>
-    <dl class="lines requirements">
-      {
-        requirements.map((requirement) => (
-          <div>
-            <dt class="label">{requirement.device}</dt>
-            <dd>{requirement.system}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </section>
 
   <section class="feedback wrap" aria-labelledby="feedback-title">
@@ -662,8 +647,7 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     margin-top: var(--xxl);
   }
 
-  .plans > div,
-  .requirements > div {
+  .plans > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
@@ -672,13 +656,11 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     padding-block: var(--l);
   }
 
-  .plans > div:last-child,
-  .requirements > div:last-child {
+  .plans > div:last-child {
     border-bottom: 1px solid var(--line);
   }
 
-  .plans dd,
-  .requirements dd {
+  .plans dd {
     margin: 0;
     text-align: right;
   }
@@ -717,25 +699,11 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     }
   }
 
-  /* ——— What you need, feedback ——— */
+  /* ——— Feedback ——— */
 
-  .need .lede,
   .feedback .lede {
     margin-top: var(--xl);
     max-width: 36rem;
-  }
-
-  .requirements {
-    margin-top: var(--xxl);
-    max-width: 36rem;
-  }
-
-  .requirements dd {
-    text-align: left;
-  }
-
-  .requirements > div {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
   }
 
   .feedback .address {
