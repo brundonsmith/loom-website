@@ -10,7 +10,7 @@ import Base from "../layouts/Base.astro";
 import { canonical, deployed, href } from "../lib/paths";
 
 const description =
-  "Loom is a music-listening experience built on the Apple Music catalog, for iPhone, iPad, Mac and Apple TV. Curate your collection and immerse yourself in it.";
+  "Loom is a lovingly-crafted set of music players for iPhone, iPad, Mac and Apple TV, built on the Apple Music catalog, that center on your own library.";
 
 // A software application, free with in-app purchases. The offer is listed only once Loom is on the App Store.
 const structuredData: Record<string, unknown> = {
@@ -33,12 +33,12 @@ const structuredData: Record<string, unknown> = {
     : {}),
 };
 
-const builtToKeep = [
-  "Start by bringing in your Apple Music library. Loom never changes it.",
-  "Albums stay put. When one is changed or reissued in the Apple Music catalog, Loom repairs it, so what you meant to keep stays in your collection.",
-  "Mark what you like or dislike, and you can toggle whether music you dislike will be skipped during playback.",
-  "Make playlists out of songs, whole albums, or artists.",
-  "Follow your podcasts here too. They live in a separate queue, so you can always return to your music. Don’t listen to podcasts? The whole section can be hidden in settings.",
+const takingCare = [
+  "Loom can start by importing your Apple Music library, if you’ve got one. From there, it becomes its own thing.",
+  "Apple Music sometimes changes or re-issues album metadata in its catalog. When this happens Loom will track the changes and repair them, doing everything possible to keep the same album in your library that you’d added there originally.",
+  "Artists, albums, songs, and even podcast episodes can be either liked or disliked. Optionally, you can skip your disliked items when you play a big queue.",
+  "Beyond normal playlists, you can make a playlist out of a group of artists, which will automatically include all past and future releases.",
+  "Loom supports podcasts too, and when you play a podcast your music queue will pause and go to the background. When you want to resume it (or vice-versa), each queue will pick up right where you left off. If you don’t listen to podcasts, you can disable the entire podcasts feature in settings.",
 ];
 
 const phoneStrip = [
@@ -53,14 +53,13 @@ const phoneWidths = [300, 450, 600, 900];
 const wideWidths = [640, 960, 1280, 1600, 2000];
 ---
 
-<Base title="Loom Music: Celebrate your collection" description={description} path="/" structuredData={structuredData}>
+<Base title="Loom Music: For people who love their music" description={description} path="/" structuredData={structuredData}>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="label">Loom Music</p>
-    <h1 id="hero-title" class="display">For people who love their&nbsp;music.</h1>
-    <p class="subtitle">Celebrate your collection</p>
+    <h1 id="hero-title" class="display">Loom Music</h1>
+    <p class="subtitle">For people who love their&nbsp;music</p>
     <p class="lede hero-lede">
-      Loom is a music-listening experience built on the Apple Music catalog. Curate your collection and immerse
-      yourself in it. Loom centers on the music you care about, not on algorithmic stations or feeds.
+      Loom is a lovingly-crafted set of music players, built on the Apple Music catalog, that center on your own
+      library. I made it because I wanted it for myself.
     </p>
     <GetIt class="hero-get" />
 
@@ -89,12 +88,12 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
 
   <section class="device mac wrap" aria-labelledby="mac-title">
     <div class="device-text">
-      <h2 id="mac-title" class="pivot">on the Mac</h2>
+      <h2 id="mac-title" class="pivot">on the mac</h2>
       <p>
-        On the Mac, Loom is as good for tending your collection as for listening to it. Manage your library with
-        multi-select, drag and drop, keyboard shortcuts, and detailed views. Then when it’s time to listen, Now Playing
-        uses animation and ambient lighting to turn what’s playing into a piece of art. Your music becomes part of your
-        home.
+        Loom has a first-class Mac app that emphasizes detailed interaction, dense information, and looking beautiful
+        on a big screen. It supports power features like multi-select, drag and drop, keyboard shortcuts, and detailed
+        filters and sorting. Performance and memory-usage have been thoroughly optimized. It’s ideal for both curation
+        and listening.
       </p>
     </div>
     <Shot
@@ -127,10 +126,10 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
   <section class="device phone" aria-labelledby="phone-title">
     <div class="wrap">
       <div class="device-text">
-      <h2 id="phone-title" class="pivot">on iPhone and iPad</h2>
+      <h2 id="phone-title" class="pivot">on the iphone and ipad</h2>
       <p>
-        On iPhone, Loom brings your collection into focus. Your music is the star, and everything else fades away. Your
-        library, out in the world with you, just like the old days. On iPad, it expands to fill your view.
+        On iPhone, browsing your collection is a pleasure with a striking design and smooth animations. Your library
+        isn’t buried under its own section, it’s right there at the front.
       </p>
       </div>
     </div>
@@ -159,6 +158,7 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
         alt={shots.ipadSections.alt}
         widths={wideWidths}
         sizes="(min-width: 82rem) 52rem, (min-width: 64rem) 64vw, 90vw"
+        caption="on ipad"
       />
       <Shot
         class="ipad-now-playing"
@@ -173,10 +173,10 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
 
   <section class="device tv wrap" aria-labelledby="tv-title">
     <div class="device-text">
-      <h2 id="tv-title" class="pivot">on Apple TV</h2>
+      <h2 id="tv-title" class="pivot">on apple tv</h2>
       <p>
-        On Apple TV, Loom brings your library to the big screen. Your music and podcasts can fill your living space,
-        both audibly and visually.
+        The Apple TV app brings your collection to the biggest screen, and the now-playing view makes a wonderful
+        backdrop for your space.
       </p>
     </div>
     <Shot
@@ -219,9 +219,8 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     <h2 id="collection-title" class="pivot">artists and albums</h2>
     <div class="collection-artists">
       <p class="lede">
-        Your artists are the musicians you have a relationship with. The ones you want to keep up with, or have as the
-        backdrop to your life. Add an artist and everything they’ve made comes with them, along with whatever they
-        release next.
+        Loom separates the collection of artists you follow from the collection of albums you keep. You can shuffle a
+        whole artist, sort them by most recent release, and find their collaborations.
       </p>
       <Shot
         window
@@ -240,16 +239,16 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
         sizes="(min-width: 82rem) 17rem, (min-width: 64rem) 21vw, 60vw"
       />
       <p class="lede">
-        Your albums are the CDs on your shelf. The ones you put on, one at a time, and get to know better with each
-        listen.
+        The albums in your collection are separate. They’re the ones you listen to over and over, the ones you would
+        have bought on a CD.
       </p>
     </div>
   </section>
 
   <section class="keep wrap" aria-labelledby="keep-title">
-    <h2 id="keep-title" class="pivot">built to keep</h2>
+    <h2 id="keep-title" class="pivot">taking care of your collection</h2>
     <ul class="lines keep-list">
-      {builtToKeep.map((line) => <li>{line}</li>)}
+      {takingCare.map((line) => <li>{line}</li>)}
     </ul>
   </section>
 
@@ -607,7 +606,7 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     }
   }
 
-  /* ——— Built to keep ——— */
+  /* ——— Taking care of your collection ——— */
 
   .keep-list {
     margin-top: clamp(2rem, 5vw, 3rem);

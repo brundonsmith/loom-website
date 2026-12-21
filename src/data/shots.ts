@@ -75,7 +75,7 @@ export const shots = {
   },
   iphonePodcasts: {
     src: iphonePodcasts,
-    alt: "The podcasts section on iPhone: tiles for the latest and marked episodes, then each followed show’s artwork with how many episodes are unplayed.",
+    alt: "The podcasts section on iPhone: tiles for the latest and ongoing episodes, then each followed show’s artwork with how many episodes are unplayed.",
   },
   iphoneDevices: {
     src: iphoneDevices,
@@ -103,6 +103,6 @@ export const shots = {
   },
   tvArtist: {
     src: tvArtist,
-    alt: "An artist’s page on Apple TV: Chris Thile, liked, with options to play, shuffle, shuffle albums, play next and play last, and his albums in a grid beside them.",
+    alt: "An artist’s page on Apple TV: a photo of Chris Thile above the name, buttons to play, shuffle, play next, play last and like, and options for duplicate songs and collaborations, with the artist’s albums in a grid beside them.",
   },
 } as const satisfies Record<string, ShotData>;
