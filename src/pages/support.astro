@@ -1,12 +1,12 @@
 ---
-import { contact, plusPlans } from "../data/loom";
+import { contact, membershipPlans, trialDays } from "../data/loom";
 import Base from "../layouts/Base.astro";
 import { href } from "../lib/paths";
 ---
 
 <Base
   title="Support"
-  description="Help with Loom: how to reach the developer, the guide, and answers about Apple Music, your library, Loom Plus, purchases and Apple TV."
+  description="Help with Loom: how to reach the developer, the guide, and answers about Apple Music, your library, the free trial, subscriptions and purchases, and Apple TV."
   path="/support"
 >
   <div class="wrap">
@@ -58,47 +58,78 @@ import { href } from "../lib/paths";
           changes your Apple Music library.
         </p>
 
-        <h3>What is Loom Plus?</h3>
+        <h3>How does the free trial work?</h3>
         <p>
-          Keeping and playing your library is free, on every device. Loom Plus joins your devices together: your
-          library is the same everywhere, and any device can pick up what another was playing. It also comes with a few
-          finer settings: dark mode on the Mac, animation speed, custom podcast skip lengths, and keeping the screen on
-          during Now Playing.
+          Loom is free for {trialDays} days, with everything working. There’s nothing to sign up for and no payment
+          details to give. The {trialDays} days start the first time your Apple Account downloads Loom, on any device;
+          reinstalling Loom or adding another device doesn’t start them again. Loom’s settings say how many days are
+          left.
         </p>
+
+        <h3>What happens when the trial ends?</h3>
+        <p>
+          Your library is still there to play, on every device, and it keeps syncing between them. Every setting keeps
+          working too. Changing the library needs a subscription or the lifetime purchase: adding and removing artists,
+          albums and podcasts, importing, editing playlists, liking and disliking, and marking episodes played.
+        </p>
+        <p>
+          When you press something that would change your library, Loom says why it can’t and shows the plans. Once you
+          subscribe or buy Loom, your library is yours to change again, just as you left it.
+        </p>
+
+        <h3>What does Loom cost?</h3>
         <ul class="bullets">
           {
-            plusPlans.map((plan) => (
+            membershipPlans.map((plan) => (
               <li>
                 {plan.name}: {plan.price} {plan.term}
+                {plan.perMonth && ` (${plan.perMonth})`}
               </li>
             ))
           }
         </ul>
         <p class="secondary">Prices are in US dollars, and vary by country.</p>
 
+        <h3 id="lifetime">What does the lifetime purchase cover?</h3>
+        <p>
+          The Loom app, on all your devices, and its updates, for good. There’s nothing to renew. Today everything Loom
+          does runs on your devices and in your own iCloud, so that’s all of Loom: there’s nothing else.
+        </p>
+        <p>
+          If Loom ever adds a service that it has to host and pay for itself, that may be offered separately, and
+          wouldn’t be part of the lifetime purchase. What you bought never stops working.
+        </p>
+
         <h3>Does one purchase cover all my devices?</h3>
         <p>
-          Yes. One purchase covers your iPhone, iPad, Mac and Apple TV, signed in with the same Apple Account. If Plus
-          doesn’t show on a device, restore your purchase there.
+          Yes. One subscription or purchase covers your iPhone, iPad, Mac and Apple TV, signed in with the same Apple
+          Account. If a device doesn’t show it, restore your purchase there.
+        </p>
+
+        <h3>Can I share it with my family?</h3>
+        <p>
+          Yes. Loom’s subscriptions and its lifetime purchase can be shared through Family Sharing, so the people in
+          your family group can use Loom on their own Apple Accounts and devices with nothing more to buy. Loom’s
+          settings say when a purchase is shared with you. Each person’s free trial is their own.
         </p>
 
         <h3>How do I restore a purchase?</h3>
         <p>
-          In Loom’s settings, under Loom Plus (on the Mac and Apple TV, the plus section of Settings), choose restore
-          purchases. Loom asks the App Store, and turns Plus on for whatever your Apple Account holds.
+          In Loom’s settings, under membership (on the Mac and Apple TV, the membership section of Settings), choose
+          restore purchases. Loom asks the App Store for whatever your Apple Account holds, a purchase shared with you
+          through Family Sharing included.
         </p>
 
         <h3>How do I manage or cancel a subscription?</h3>
         <p>
-          Subscriptions are Apple’s to manage. Open <a href="https://apps.apple.com/account/subscriptions"
-            >your subscriptions</a
+          Subscriptions are Apple’s to manage, where they’re called Loom Monthly and Loom Yearly. Open <a
+            href="https://apps.apple.com/account/subscriptions">your subscriptions</a
           > on iPhone, iPad or Mac, or on iPhone and iPad go to Settings, your name, then Subscriptions. On Apple TV,
           open Settings, then Users and Accounts, choose your account, then Subscriptions.
         </p>
         <p>
-          When a subscription ends, your library stays on your devices and keeps playing. Your devices stop syncing with
-          each other, and Plus’s settings go back to their defaults. Nothing you chose is lost: it all applies again once you have Plus
-          again.
+          If you cancel, your library stays on your devices, read-only: it keeps playing and syncing, and every setting
+          keeps working. Subscribe again, or buy Loom, and it’s yours to change again.
         </p>
 
         <h3>Can I get a refund?</h3>
@@ -106,10 +137,10 @@ import { href } from "../lib/paths";
           Purchases are made with Apple, so refunds are Apple’s to decide. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.
         </p>
 
-        <h3>Why is my Apple TV’s library empty?</h3>
+        <h3>Where does my Apple TV’s library come from?</h3>
         <p>
-          On Apple TV, your library arrives with Loom Plus: the library you keep on your iPhone, iPad or Mac appears
-          there. Without Plus, you can still search and play anything in the Apple Music catalog.
+          From your other devices, through iCloud: the library you keep on your iPhone, iPad or Mac appears there,
+          signed in with the same Apple Account. You can also search and play anything in the Apple Music catalog.
         </p>
 
         <h3>Can I listen offline?</h3>
