@@ -4,7 +4,7 @@
  * The format, as the app reads it: everything before the first `## ` is a header for editors and isn't shown. Each
  * `## ` starts a topic, its title lowercase. Blank lines separate paragraphs, and a paragraph's wrapped lines join with
  * a space. A marker is `[`, a letter, and everything up to the next `]` (so "⌘[ and ⌘]" stay text). At a paragraph's
- * start, `[Mac]`, `[iPhone, iPad]` or `[iPad]` says which devices it's for, and `[if Download Marked is on]` that it
+ * start, `[Mac]`, `[iPhone, iPad]` or `[iPad]` says which devices it's for, and `[if Download Marked for Later is on]` that it
  * holds only with that setting. Anywhere, `[like icon]`, `[dislike icon]` and `[skip disliked icon]` are the app's icons
  * and `[contact]` the feedback address. Any other marker, or one out of place, is an error, so a bracket can never
  * reach the page by mistake.
@@ -45,7 +45,7 @@ const deviceMarkers: Record<string, readonly Device[]> = {
 };
 
 const conditionMarkers: Record<string, Condition> = {
-  "if Download Marked is on": "downloadMarked",
+  "if Download Marked for Later is on": "downloadMarked",
 };
 
 const inlineMarkers: Record<string, Inline> = {
@@ -154,11 +154,11 @@ export function deviceLabel(paragraphDevices: readonly Device[]): string {
 }
 
 /**
- * A conditional paragraph as a plain sentence: "With Download Marked on, marked episodes are downloaded automatically."
+ * A conditional paragraph as a plain sentence: "With Download Marked for Later on, marked episodes are downloaded automatically."
  * Its first word is lowercased unless it's a name (two capitals, as "iPhone", or a capital after the first letter).
  */
 export function withCondition(condition: Condition, content: readonly Inline[]): Inline[] {
-  const lead: Record<Condition, string> = { downloadMarked: "With Download Marked on, " };
+  const lead: Record<Condition, string> = { downloadMarked: "With Download Marked for Later on, " };
   const [first, ...rest] = content;
   if (first?.kind !== "text") return [{ kind: "text", text: lead[condition] }, ...content];
   const word = /^\S+/.exec(first.text)?.[0] ?? "";

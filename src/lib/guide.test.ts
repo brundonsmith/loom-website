@@ -24,7 +24,7 @@ describe("parseGuide", () => {
 
   test("reads device and condition markers at a paragraph's start", () => {
     const [topic] = parseGuide(
-      "## a\n\n[Mac] Press ⌘F.\n\n[iPhone, iPad] Tap it.\n\n[if Download Marked is on] Marked episodes download.\n",
+      "## a\n\n[Mac] Press ⌘F.\n\n[iPhone, iPad] Tap it.\n\n[if Download Marked for Later is on] Marked episodes download.\n",
     );
     expect(topic?.paragraphs.map((p) => [p.devices, p.condition])).toEqual([
       [["mac"], null],
@@ -84,10 +84,10 @@ describe("words", () => {
 
   test("a condition becomes a sentence's opening", () => {
     expect(withCondition("downloadMarked", [{ kind: "text", text: "Marked episodes are downloaded." }])).toEqual([
-      { kind: "text", text: "With Download Marked on, marked episodes are downloaded." },
+      { kind: "text", text: "With Download Marked for Later on, marked episodes are downloaded." },
     ]);
     expect(withCondition("downloadMarked", [{ kind: "text", text: "iPhone does it." }])).toEqual([
-      { kind: "text", text: "With Download Marked on, iPhone does it." },
+      { kind: "text", text: "With Download Marked for Later on, iPhone does it." },
     ]);
   });
 

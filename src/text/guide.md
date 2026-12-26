@@ -3,9 +3,9 @@
 The words of the guide the app shows (a settings section on every device, opened too from the Mac’s Help menu) and the
 website will carry. Edited by the user (2026-12-07). The app reads this file as it is (AppShell’s `Guide`, which tests
 it): everything from the first `## ` on is shown, this header isn’t. Topic titles are lowercase, as the app’s headings
-are. A paragraph starting `[Mac]`, `[iPhone, iPad]`, `[iPad]` or `[if Download Marked is on]` shows only there or then.
-`[like icon]`, `[dislike icon]` and `[skip disliked icon]` are the app’s own icons, drawn in the line. `[contact]` is
-the feedback address (`Guide.contact`); a topic naming it shows only once there is one.
+are. A paragraph starting `[Mac]`, `[iPhone, iPad]`, `[iPad]` or `[if Download Marked for Later is on]` shows only
+there or then. `[like icon]`, `[dislike icon]` and `[skip disliked icon]` are the app’s own icons, drawn in the line.
+`[contact]` is the feedback address (`Guide.contact`); a topic naming it shows only once there is one.
 
 ## your library
 
@@ -86,14 +86,17 @@ OPML file in settings.
 
 An episode counts as played when it plays to its end. You can also mark it played, or unplayed, yourself.
 
-Marked episodes are the ones you plan on listening to. They gather under “marked”, and they clear out as each one is
-completed.
+[Mac] Marked episodes are the ones you plan on listening to. They gather under “marked for later”, and they clear out as
+each one is played to its end or marked played.
 
-[if Download Marked is on] Marked episodes are downloaded automatically.
+[iPhone, iPad] Marked episodes are the ones you plan on listening to. They gather under “ongoing”, and they clear out as
+each one is played to its end or marked played.
+
+[if Download Marked for Later is on] Marked episodes are downloaded automatically.
 
 You can also enable automatic downloads of new episodes per-podcast, if you like.
 
-Don’t listen to podcasts? The whole section can be hidden in settings.
+Don’t listen to podcasts? They can be turned off entirely in settings.
 
 ## music and podcasts
 
@@ -102,21 +105,29 @@ off, on each device.
 
 ## your devices
 
-With Loom Plus, you can see what’s playing on all your other devices in real-time, and if you’d like, move it to the
-device you’re using.
+You can see what’s playing on all your other devices in real-time, and if you’d like, move it to the device you’re
+using.
 
 [Mac] You can also drag music onto another device to add it to that device’s queue.
 
-## loom plus
+## membership
 
-Keeping and playing your library is free, on every device.
+Loom is free for 30 days from your first download, with everything working and nothing to sign up for. After that,
+changing your library takes a subscription or a one-time purchase: adding and removing music and podcasts, likes and
+dislikes, playlists, and marking episodes. Anything that would change it tells you so, and offers the plans.
 
-Loom Plus joins your devices together. Your library, likes, playlists, listening history and podcasts are the same
-everywhere, and any device can pick up what another was playing. Plus also comes with a few finer settings: dark mode on
-the Mac, animation speed, custom podcast skip lengths, and keeping the screen on during Now Playing.
+Playing your library never stops, and neither does keeping it in sync between your devices. It’s all still there, on
+every device, and every setting still works.
 
-Subscribe by the month or the year, or pay once and own Loom Plus forever. One purchase covers your iPhone, iPad, Mac
-and Apple TV. Unsubscribe any time, and your library will stick around on your devices.
+Subscribe by the month or the year, or buy Loom once with lifetime. One purchase covers your Mac, iPhone, iPad and Apple
+TV on the same Apple Account, and can be shared with your family through Family Sharing. Lifetime covers the Loom app
+and its updates. Should Loom ever add a service that it has to host itself, that may be offered separately.
+
+[Mac] The days left in your trial, subscribing, restoring a purchase and managing a subscription are all in Settings ›
+membership.
+
+[iPhone, iPad] The days left in your trial, subscribing, restoring a purchase and managing a subscription are all in
+settings, under Membership.
 
 ## offline
 
