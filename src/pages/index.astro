@@ -3,7 +3,7 @@ import { appStoreUrl, onAppStore } from "../../site.config";
 import GetIt from "../components/GetIt.astro";
 import Mark from "../components/Mark.astro";
 import Shot from "../components/Shot.astro";
-import { contact, developer, feedbackLine, plusPlans } from "../data/loom";
+import { contact, developer, feedbackLine, membershipPlans, trialDays } from "../data/loom";
 import { shots } from "../data/shots";
 import { story } from "../data/story";
 import Base from "../layouts/Base.astro";
@@ -12,7 +12,8 @@ import { canonical, deployed, href } from "../lib/paths";
 const description =
   "Loom is a lovingly-crafted set of music players for iPhone, iPad, Mac and Apple TV, built on the Apple Music catalog, that center on your own library.";
 
-// A software application, free with in-app purchases. The offer is listed only once Loom is on the App Store.
+// A software application, free to download, with in-app purchases (its subscriptions and one-time purchase). The
+// offer is listed only once Loom is on the App Store.
 const structuredData: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -37,6 +38,7 @@ const takingCare = [
   "Loom can start by importing your Apple Music library, if you’ve got one. From there, it becomes its own thing.",
   "Apple Music sometimes changes or re-issues album metadata in its catalog. When this happens Loom will track the changes and repair them, doing everything possible to keep the same album in your library that you’d added there originally.",
   "Artists, albums, songs, and even podcast episodes can be either liked or disliked. Optionally, you can skip your disliked items when you play a big queue.",
+  "Your library syncs through your own iCloud, so it’s the same on every device, and any device can pick up what another was playing.",
   "Beyond normal playlists, you can make a playlist out of a group of artists, which will automatically include all past and future releases.",
   "Loom supports podcasts too, and when you play a podcast your music queue will pause and go to the background. When you want to resume it (or vice-versa), each queue will pick up right where you left off. If you don’t listen to podcasts, you can disable the entire podcasts feature in settings.",
 ];
@@ -176,7 +178,7 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
       <h2 id="tv-title" class="pivot">on apple tv</h2>
       <p>
         The Apple TV app brings your collection to the biggest screen, and the now-playing view makes a wonderful
-        backdrop for your space.
+        backdrop for your space. Your library arrives there from your other devices, through iCloud.
       </p>
     </div>
     <Shot
@@ -201,7 +203,6 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
         sizes="(min-width: 82rem) 38rem, (min-width: 48rem) 45vw, 90vw"
       />
     </div>
-    <p class="label tv-note">Shown with Loom Plus</p>
   </section>
 
   <section class="also wrap" aria-label="Apple Watch and CarPlay">
@@ -252,23 +253,24 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     </ul>
   </section>
 
-  <section class="plus wrap" aria-labelledby="plus-title">
-    <div class="plus-text">
-      <h2 id="plus-title" class="pivot">loom <span class="plus-mark">plus</span></h2>
-      <p class="lede">Keeping and playing your library is free, on every device. Each device plays on its own.</p>
+  <section class="paying wrap" aria-labelledby="paying-title">
+    <div class="paying-text">
+      <h2 id="paying-title" class="pivot">paying for loom</h2>
+      <p class="lede">Loom is free for {trialDays} days, with everything working and nothing to sign up for.</p>
       <p>
-        Loom Plus joins them together. Your library is the same everywhere, and any device can pick up what another was
-        playing. Plus also comes with a few finer settings: dark mode on the Mac, animation speed, custom podcast skip
-        lengths, and keeping the screen on during Now Playing.
+        After that, a subscription or a one-time purchase keeps your library yours to change. Without one, your library
+        becomes read-only: it stays on every device, in sync, and plays as it always has, but adding to it, removing
+        from it, editing playlists, and liking and disliking wait until you subscribe or buy Loom.
       </p>
-      <p>Subscribe by the month or the year, or pay once and own Loom Plus forever.</p>
+      <p>Subscribe by the month or the year, or pay once.</p>
       <dl class="lines plans">
         {
-          plusPlans.map((plan) => (
+          membershipPlans.map((plan) => (
             <div>
               <dt class="label">{plan.name}</dt>
               <dd>
                 <span class="price">{plan.price}</span> {plan.term}
+                {plan.perMonth && <span class="per-month">{plan.perMonth}</span>}
               </dd>
             </div>
           ))
@@ -276,19 +278,22 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
       </dl>
       <p class="fine">Prices are in US dollars, and vary by country.</p>
       <p>
-        One purchase covers your iPhone, iPad, Mac and Apple TV. Unsubscribe any time, and your library will stick
-        around on your devices.
+        One purchase covers your iPhone, iPad, Mac and Apple TV, and can be shared with your family through Family
+        Sharing. Cancel any time, and your library stays on your devices to play.
       </p>
-      <p class="heading">At $14.99, a year of Plus costs about what a CD did.</p>
-      <p>On Apple TV, your library arrives with Loom Plus.</p>
+      <p class="heading">What you pay is what keeps Loom being made.</p>
+      <p class="fine">
+        Lifetime covers the Loom app and its updates. Should Loom ever add a service that it has to host itself, that
+        may be offered separately.
+      </p>
     </div>
     <Shot
-      class="plus-shot"
+      class="paying-shot"
       src={shots.iphoneDevices.src}
       alt={shots.iphoneDevices.alt}
       widths={phoneWidths}
       sizes="(min-width: 82rem) 18rem, (min-width: 64rem) 22vw, 64vw"
-      caption="Another device, and what it’s playing, with Loom Plus."
+      caption="Another of your devices, and what it’s playing."
     />
   </section>
 
@@ -527,14 +532,9 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
       margin-top: 0;
     }
 
-    .tv .pair,
-    .tv .tv-note {
+    .tv .pair {
       grid-column: 1 / -1;
     }
-  }
-
-  .tv-note {
-    margin-top: var(--xl);
   }
 
   .also {
@@ -623,22 +623,22 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     }
   }
 
-  /* ——— Loom Plus ——— */
+  /* ——— Paying for Loom ——— */
 
-  .plus {
+  .paying {
     display: grid;
     gap: clamp(3rem, 6vw, 4rem);
   }
 
-  .plus-text {
+  .paying-text {
     max-width: 38rem;
   }
 
-  .plus-text > * + * {
+  .paying-text > * + * {
     margin-top: var(--l);
   }
 
-  .plus-text .lede {
+  .paying-text .lede {
     margin-top: var(--xl);
   }
 
@@ -670,28 +670,35 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     letter-spacing: -0.01em;
   }
 
+  /* The yearly's price by the month, beneath it, so the saving is plain. */
+  .per-month {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+
   .fine {
     font-size: 0.875rem;
     color: var(--ink-2);
   }
 
-  .plus .heading {
+  .paying .heading {
     margin-top: var(--xxl);
   }
 
-  .plus-shot {
+  .paying-shot {
     width: 64%;
     max-width: 18rem;
   }
 
   @media (min-width: 64rem) {
-    .plus {
+    .paying {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       column-gap: clamp(2rem, 4vw, 4rem);
       align-items: start;
     }
 
-    .plus-shot {
+    .paying-shot {
       width: 100%;
       justify-self: center;
       margin-top: clamp(5rem, 9vw, 8rem);

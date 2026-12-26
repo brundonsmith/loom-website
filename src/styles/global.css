@@ -411,16 +411,6 @@ a:hover {
   max-width: var(--measure);
 }
 
-/* The Plus mark: the word in the accents' gradient, as the app draws it. */
-.plus-mark {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* Room for the gradient past the last letter's edge. */
-  padding-right: 0.04em;
-}
-
 /* ——— Frame: the top of every page ——— */
 
 .wrap {
