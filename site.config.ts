@@ -40,7 +40,8 @@ export const deployment: { site: string; base: string } =
 
 /**
  * Whether Loom is on the App Store yet. false: the site says "Coming soon to the App Store". true: it shows Apple's
- * "Download on the App Store" badge linking to `appStoreUrl`, and the structured data lists the free offer.
+ * "Download on the App Store" badge linking to `appStoreUrl`, and the structured data lists the offer (free to
+ * download, with in-app purchases).
  */
 export const onAppStore = false;
 
