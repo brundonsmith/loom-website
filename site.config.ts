@@ -43,7 +43,7 @@ export const deployment: { site: string; base: string } =
  * badges for the App Store and the Mac App Store, Safari on iPhone and iPad shows its banner for the app, and the
  * structured data lists the offer (free to download, with in-app purchases).
  */
-export const onAppStore = false;
+export const onAppStore = true;
 
 /** Loom's number on the App Store: one app, for every platform. */
 export const appStoreId = "6838193036";
