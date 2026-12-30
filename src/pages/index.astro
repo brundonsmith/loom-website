@@ -10,7 +10,7 @@ import Base from "../layouts/Base.astro";
 import { canonical, deployed, href } from "../lib/paths";
 
 const description =
-  "Loom is a lovingly-crafted set of music players for iPhone, iPad, Mac and Apple TV, built on the Apple Music catalog, that center on your own library.";
+  "Loom is a set of music players for iPhone, iPad, Mac and Apple TV, built on the Apple Music catalog, that center on your own library.";
 
 // A software application, free to download, with in-app purchases (its subscriptions and one-time purchase). The
 // offer is listed only once Loom is on the App Store.
@@ -55,13 +55,13 @@ const phoneWidths = [300, 450, 600, 900];
 const wideWidths = [640, 960, 1280, 1600, 2000];
 ---
 
-<Base title="Loom Music: For people who love their music" description={description} path="/" structuredData={structuredData}>
+<Base title="Loom Music: A music player that puts your library at the center" description={description} path="/" structuredData={structuredData}>
   <section class="hero wrap" aria-labelledby="hero-title">
     <h1 id="hero-title" class="display">Loom Music</h1>
-    <p class="subtitle">For people who love their&nbsp;music</p>
+    <p class="subtitle">A music player that puts your library at the&nbsp;center</p>
     <p class="lede hero-lede">
-      Loom is a lovingly-crafted set of music players, built on the Apple Music catalog, that center on your own
-      library. I made it for myself, maybe you’ll like it too.
+      Loom is a set of music players for iPhone, iPad, Mac and Apple TV, built on the Apple Music catalog. I made it for
+      myself, maybe you’ll like it too.
     </p>
     <GetIt class="hero-get" />
 
@@ -84,7 +84,7 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
         widths={phoneWidths}
         sizes="(min-width: 82rem) 15rem, 24vw"
       />
-      <p class="together-line">Curate at your desk. Carry it with you.</p>
+      <p class="together-line">On your desk and in your pocket.</p>
     </div>
   </section>
 
@@ -92,10 +92,9 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     <div class="device-text">
       <h2 id="mac-title" class="pivot">on the mac</h2>
       <p>
-        Loom has a first-class Mac app that emphasizes detailed interaction, dense information, and looking beautiful
-        on a big screen. It supports power features like multi-select, drag and drop, keyboard shortcuts, and detailed
-        filters and sorting. Performance and memory-usage have been thoroughly optimized. It’s ideal for both curation
-        and listening.
+        Loom has a full Mac app, with detailed views that make use of a big screen. It supports multi-select, drag and
+        drop, keyboard shortcuts, and detailed filters and sorting. You can use it to organize your library, or just to
+        listen.
       </p>
     </div>
     <Shot
@@ -130,8 +129,8 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
       <div class="device-text">
       <h2 id="phone-title" class="pivot">on the iphone and ipad</h2>
       <p>
-        On iPhone, browsing your collection is a pleasure with a striking design and smooth animations. Your library
-        isn’t buried under its own section, it’s right there at the front.
+        On iPhone, your library is the first thing you see. Artists, albums, playlists and podcasts sit side by side,
+        and you swipe between them. On iPad, there’s room for several at once.
       </p>
       </div>
     </div>
@@ -177,8 +176,8 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
     <div class="device-text">
       <h2 id="tv-title" class="pivot">on apple tv</h2>
       <p>
-        The Apple TV app brings your collection to the biggest screen, and the now-playing view makes a wonderful
-        backdrop for your space. Your library arrives there from your other devices, through iCloud.
+        The Apple TV app puts your library on the big screen, and Now Playing shows the artist’s photo behind the song
+        and the queue. Your library arrives there from your other devices, through iCloud.
       </p>
     </div>
     <Shot
@@ -281,7 +280,6 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
         One purchase covers your iPhone, iPad, Mac and Apple TV on the same Apple Account, and can be shared with your
         family through Family Sharing. Cancel any time, and your library stays on your devices to play.
       </p>
-      <p class="heading">What you pay is what keeps Loom being made.</p>
       <p class="fine">
         Lifetime covers the Loom app and its updates. Should Loom ever add a service that it has to host itself, that
         may be offered separately.
@@ -680,10 +678,6 @@ const wideWidths = [640, 960, 1280, 1600, 2000];
   .fine {
     font-size: 0.875rem;
     color: var(--ink-2);
-  }
-
-  .paying .heading {
-    margin-top: var(--xxl);
   }
 
   .paying-shot {

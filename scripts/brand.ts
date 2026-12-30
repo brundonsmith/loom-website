@@ -2,7 +2,8 @@
 //   favicon.svg (the mark on the room's ground, light or dark with the browser), favicon-32.png, apple-touch-icon.png
 //   (180 × 180) and og.png (1200 × 630, the light room with the mark and "loom" in Selawik Light).
 // The wordmark needs Selawik Light's TTF, read from the app's repository beside this one (or LOOM_APP_REPO).
-// Usage: bun scripts/brand.ts   (commit what it writes)
+// Usage: bun run brand   (commit what it writes). Not the script alone: package.json has the text drawn through
+//   fontconfig (Homebrew's), as macOS's own way ignores a font given as a file and draws Helvetica instead.
 import { resolve } from "node:path";
 import sharp from "sharp";
 import { markBounds, squares } from "../src/data/mark";
@@ -118,7 +119,7 @@ async function text(words: string, face: "Light", size: number, color: string): 
 }
 
 const wordmark = await text("loom", "Light", 230, ink);
-const line = await text("For people who love their music.", "Light", 40, "#5E5652");
+const line = await text("A music player that puts your library at the center.", "Light", 40, "#5E5652");
 const wordmarkInfo = await sharp(wordmark).metadata();
 const textX = markX + markHeight * (markBounds.width / markBounds.height) + 70;
 

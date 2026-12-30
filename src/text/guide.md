@@ -21,7 +21,7 @@ There’s no section for individual songs. Songs are just a part of an album or 
 
 Search looks through Apple Music and your library together. Add an artist or an album with its +.
 
-[Mac] Start typing anywhere to search, or press ⌘F.
+[Mac] Click the search field to begin, or press ⌘F.
 
 [iPhone, iPad] Tap the search button to begin.
 
@@ -145,7 +145,7 @@ Loom will, however, let you manage podcast episode downloads directly in the app
 ## keyboard shortcuts
 
 [Mac] Space plays and pauses. ⌘→ and ⌘← go to the next and previous song. ⌘1 to ⌘4 open artists, albums, playlists and
-podcasts, and ⌘5 opens Now Playing (⌘4 while podcasts are hidden); Escape leaves it. ⌘[ and ⌘] go back and forward. ⌘F searches. ⌘S shuffles, ⌘L loops,
+podcasts, and ⌘5 opens Now Playing (⌘4 while podcasts are hidden); Escape leaves it. ⌘[ and ⌘] go back and forward. ⌘F searches, and Escape leaves search. ⌘S shuffles, ⌘L loops,
 ⇧⌘D turns skip disliked on and off, and ⌘K likes the song that’s playing. ⌘N makes a playlist, and ⌘A selects
 everything.
 
@@ -160,5 +160,5 @@ my Road Trip playlist in Loom”, or “Like this song in Loom”.
 
 ## feedback
 
-I built Loom because I wanted it, and decided maybe others would too. I’ll keep making it better, because I want it to
-keep getting better for me. Feature requests and bug reports are always welcome: [contact]
+I built Loom for myself, because my own relationship with music centers on specific artists and albums. Feature requests
+and bug reports are always welcome: [contact]

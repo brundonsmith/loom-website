@@ -51,7 +51,7 @@ and address instead (`withSiteFeedback` in `src/lib/guide.ts`).
 
 ### Icons and the social image
 
-`public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` and `og.png` are drawn by `bun scripts/brand.ts` from
+`public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` and `og.png` are drawn by `bun run brand` from
 Loom's mark (`src/data/mark.ts`). It needs the app's repository beside this one for Selawik Light's TTF. Run it again
 only if the mark changes, and commit what it writes.
 
