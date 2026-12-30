@@ -1,26 +1,54 @@
 ---
-import { appStoreUrl, onAppStore } from "../../site.config";
+import { appStoreUrl, macAppStoreUrl, onAppStore } from "../../site.config";
 import badge from "../assets/app-store-badge.svg";
+import macBadge from "../assets/mac-app-store-badge.svg";
+import { deviceOf } from "../lib/device";
 
 /**
- * How to get Loom: "Coming soon to the App Store" until `onAppStore` (site.config.ts) is true, then Apple's own
- * "Download on the App Store" badge, unaltered (black, US English), at Apple's minimum height of 40 px with a quarter of
- * its height clear around it, linking to the app's page.
+ * How to get Loom: "Coming soon to the App Store" until `onAppStore` (site.config.ts) is true, then Apple's own badges
+ * for the App Store and the Mac App Store, unaltered (black, US English), at Apple's minimum height of 40 px with a
+ * quarter of its height clear around each.
+ *
+ * Both are always in the page, and the one for the device it's read on leads: the Mac's first on a Mac; on an iPhone or
+ * iPad the App Store's alone, with the Mac's as a link in the line beneath. Anywhere else, or without the script, both
+ * stand side by side.
  */
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+
+// Run as the page is read, before it's drawn, so nothing is seen to move. The Mac's badge is moved in the page itself
+// rather than by CSS, so the keyboard and VoiceOver meet the two in the order they're seen.
+const lead = `(() => {
+  const place = document.currentScript.previousElementSibling;
+  const device = (${deviceOf.toString()})(navigator.userAgent, navigator.maxTouchPoints);
+  place.dataset.device = device;
+  if (device === "mac") place.querySelector(".badges").prepend(place.querySelector(".for-mac"));
+})()`;
 ---
 
 {
   onAppStore ? (
-    <p class:list={["get-it", className]}>
-      <a class="badge" href={appStoreUrl}>
-        <img src={badge.src} width="120" height="40" alt="Download on the App Store" />
-      </a>
-    </p>
+    <>
+      <div class:list={["get-it", className]}>
+        <p class="badges">
+          <a class="badge" href={appStoreUrl}>
+            <img src={badge.src} width={badge.width} height={badge.height} alt="Download on the App Store" />
+          </a>
+          <a class="badge for-mac" href={macAppStoreUrl}>
+            <img src={macBadge.src} width={macBadge.width} height={macBadge.height} alt="Download on the Mac App Store" />
+          </a>
+        </p>
+        <p class="also-on">Also on Apple TV, from its App Store. The Apple Watch app comes with the iPhone’s.</p>
+        <p class="also-on also-on-mobile">
+          Also on <a href={macAppStoreUrl}>Mac</a> and Apple TV. The Apple Watch app comes with the iPhone’s.
+        </p>
+        <p class="also-on">One membership for iPhone, iPad, Mac and Apple TV.</p>
+      </div>
+      <script is:inline set:html={lead} />
+    </>
   ) : (
     <p class:list={["get-it", "soon", className]}>Coming soon to the App Store</p>
   )
@@ -43,17 +71,39 @@ const { class: className } = Astro.props;
     border-top: 1px solid var(--ink-3);
   }
 
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    /* Lined up with the text above; nothing sits to its left. */
+    margin-left: -10px;
+    margin-bottom: var(--s);
+  }
+
   .badge {
-    display: inline-block;
+    display: block;
     /* Apple's clear space: a quarter of the badge's height on every side. */
     padding: 10px;
-    /* Lined up with the text above it; nothing sits to its left. */
-    margin-left: -10px;
     text-decoration: none;
   }
 
   .badge img {
     width: auto;
     height: 40px;
+  }
+
+  .also-on {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .also-on-mobile,
+  [data-device="mobile"] .for-mac,
+  [data-device="mobile"] .also-on:has(+ .also-on-mobile) {
+    display: none;
+  }
+
+  [data-device="mobile"] .also-on-mobile {
+    display: block;
   }
 </style>

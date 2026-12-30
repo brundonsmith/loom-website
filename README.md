@@ -63,12 +63,17 @@ part of these screenshots.
 
 ## Switches
 
-### "Coming soon" to the App Store badge
+### "Coming soon" to the App Store badges
 
-In `site.config.ts`, set `onAppStore = true`. Every "Coming soon to the App Store" becomes Apple's "Download on the App
-Store" badge (`src/assets/app-store-badge.svg`, Apple's official black badge, unaltered) linking to
-`https://apps.apple.com/app/id6838193036`; the footer adds Apple's App Store trademark notice, and the structured data
-lists the offer (free to download, with in-app purchases).
+In `site.config.ts`, set `onAppStore = true`, once Loom is released on both the App Store and the Mac App Store (the links
+lead nowhere before). Then:
+
+- Every "Coming soon to the App Store" becomes Apple's badges for the App Store and the Mac App Store
+  (`src/assets/*-badge.svg`, Apple's official black ones, unaltered). Both are always in the page; the one for the
+  visitor's device leads (`src/components/GetIt.astro`, `src/lib/device.ts`).
+- Safari on iPhone and iPad shows its Smart App Banner for Loom.
+- The footer adds Apple's App Store trademark notice, and the structured data lists the offer (free to download, with
+  in-app purchases).
 
 ### The story page
 

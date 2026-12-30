@@ -40,9 +40,15 @@ export const deployment: { site: string; base: string } =
 
 /**
  * Whether Loom is on the App Store yet. false: the site says "Coming soon to the App Store". true: it shows Apple's
- * "Download on the App Store" badge linking to `appStoreUrl`, and the structured data lists the offer (free to
- * download, with in-app purchases).
+ * badges for the App Store and the Mac App Store, Safari on iPhone and iPad shows its banner for the app, and the
+ * structured data lists the offer (free to download, with in-app purchases).
  */
 export const onAppStore = false;
 
-export const appStoreUrl = "https://apps.apple.com/app/id6838193036";
+/** Loom's number on the App Store: one app, for every platform. */
+export const appStoreId = "6838193036";
+
+export const appStoreUrl = `https://apps.apple.com/app/id${appStoreId}`;
+
+/** The same page, opened at the Mac's version. */
+export const macAppStoreUrl = `${appStoreUrl}?platform=mac`;
